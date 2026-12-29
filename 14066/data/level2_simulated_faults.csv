@@ -1,0 +1,15 @@
+configuration,version,processes,completed_in_window_pct,min_pct,max_pct,time_acquiring_pct,store,evidence_class,source
+healthy,baseline,10,100.0,,,,simulated,MEASURED,performance-review/results/tables.md
+healthy,fix,10,100.0,,,,simulated,MEASURED,performance-review/results/tables.md
+low,baseline,10,100.0,,,0.0,simulated,MEASURED,performance-review/results/tables.md
+low,fix,10,100.0,,,0.09,simulated,MEASURED,performance-review/results/tables.md
+moderate,baseline,10,100.0,99.2,100.0,0.0,simulated,MEASURED,performance-review/results/tables.md
+moderate,fix,10,99.8,99.2,100.0,1.08,simulated,MEASURED,performance-review/results/tables.md
+sustained,baseline,10,98.9,97.5,100.0,0.0,simulated,MEASURED,performance-review/results/tables.md
+sustained,fix,10,97.3,96.6,98.3,4.84,simulated,MEASURED,performance-review/results/tables.md
+low+recoveryFail,baseline,10,100.0,,,0.0,simulated,MEASURED,performance-review/results/tables.md
+low+recoveryFail,fix,10,98.5,92.0,100.0,15.1,simulated,MEASURED,performance-review/results/tables.md
+moderate+recoveryFail,baseline,10,100.0,99.8,100.0,0.0,simulated,MEASURED,performance-review/results/tables.md
+moderate+recoveryFail,fix,10,85.9,74.5,99.8,39.6,simulated,MEASURED,performance-review/results/tables.md
+sustained+recoveryFail,baseline,10,99.4,93.6,100.0,0.0,simulated,MEASURED,performance-review/results/tables.md
+sustained+recoveryFail,fix,10,31.5,20.8,44.6,68.4,simulated,MEASURED,performance-review/results/tables.md

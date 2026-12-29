@@ -1,0 +1,19 @@
+kind,metric,part,limit_pct,estimate_pct,ci95_low_pct,ci95_high_pct,pairs,verdict,evidence_class,source
+paired,healthy p50,pooled,5.0,3.806,-0.528,8.329,,INCONCLUSIVE,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p50,baseline,5.0,5.127,-24.557,46.491,+7.909 +2.418,FAIL,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p50,fix,5.0,2.502,-8.254,14.519,+1.611 +3.400,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p50,differential,5.0,-2.497,-13.391,9.766,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p95,pooled,15.0,4.536,0.874,8.332,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p95,baseline,15.0,4.93,0.255,9.822,+5.307 +4.554,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p95,fix,15.0,4.144,-25.815,46.203,+1.401 +6.962,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,healthy p95,differential,15.0,-0.748,-11.611,11.449,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,CPU per request,pooled,5.0,-0.316,-4.572,4.129,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,CPU per request,baseline,5.0,-1.691,-15.817,14.806,-2.884 -0.483,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,CPU per request,fix,5.0,1.077,-25.829,37.744,+3.570 -1.355,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+paired,CPU per request,differential,5.0,2.816,-8.559,15.606,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,rejected 8s,fix,10.0,-0.234,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,s2_lat 8s,fix,25.0,12.669,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,backlog 3s,fix,10.0,-0.84,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,backlog 8s,fix,10.0,0.237,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,clear 3s,fix,15.0,-7.079,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json
+fault,clear 8s,fix,15.0,1.873,,,,PASS,MEASURED,decision-framework/phase2-pi/raw/main/judge.json

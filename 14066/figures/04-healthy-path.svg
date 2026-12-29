@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Healthy path: difference between fix and baseline. About 2 ns per write is measurable; no difference was detected at request level">
+<rect x="0.0" y="0.0" width="960.0" height="540.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Healthy path: difference between fix and baseline</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">About 2 ns per write is measurable; no difference was detected at request level</text>
+<line x1="28.0" y1="474.0" x2="932.0" y2="474.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="496.0" font-size="11.5" fill="#5c5c5c">MEASURED.  Paired difference (fix minus baseline) with its 95% CI, both divided by the baseline median. Pairs: 20 (Level 1), 10 (Level 2 and 3).</text>
+<text x="28.0" y="512.0" font-size="11.5" fill="#5c5c5c">Grey rows: A/A control, the same fix binary run as two variants, divided by the median of the first. Level 2 uses a simulated store.</text>
+<text x="28.0" y="528.0" font-size="11.5" fill="#5c5c5c">Level 3: single host, PostgreSQL 13.5, 20 requests/s for latency, closed loop for throughput. Data: data/healthy_path.csv.</text>
+<line x1="360.0" y1="420.0" x2="690.0" y2="420.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="360.0" y1="420.0" x2="360.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="360.0" y="438.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">-10</text>
+<line x1="470.0" y1="420.0" x2="470.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="470.0" y="438.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">-5</text>
+<line x1="580.0" y1="420.0" x2="580.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="580.0" y="438.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="690.0" y1="420.0" x2="690.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="690.0" y="438.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">5</text>
+<text x="525.0" y="456.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Difference, % of the baseline median</text>
+<line x1="580.0" y1="100.0" x2="580.0" y2="420.0" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="28.0" y="90.0" font-size="12" fill="#5c5c5c">Measurement</text>
+<text x="712.0" y="90.0" font-size="12" fill="#5c5c5c">Medians</text>
+<text x="826.0" y="90.0" font-size="12" fill="#5c5c5c">Difference</text>
+<text x="28.0" y="120.0" font-size="12" fill="#191919">Level 1: retry client, AddHistoryTasks</text>
+<line x1="637.5" y1="116.0" x2="663.8" y2="116.0" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="654.9" cy="116.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="120.0" font-size="12" fill="#191919">69.6 / 71.7</text>
+<text x="826.0" y="120.0" font-size="12" fill="#191919">+2.37 ns</text>
+<text x="28.0" y="151.5" font-size="12" fill="#191919">Level 1: retry client, UpdateWorkflow</text>
+<line x1="628.1" y1="147.5" x2="646.0" y2="147.5" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="639.7" cy="147.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="151.5" font-size="12" fill="#191919">70 / 71.9</text>
+<text x="826.0" y="151.5" font-size="12" fill="#191919">+1.9 ns</text>
+<text x="28.0" y="183.0" font-size="12" fill="#191919">Level 1: shard AddTasks</text>
+<line x1="520.4" y1="179.0" x2="650.1" y2="179.0" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="579.4" cy="179.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="183.0" font-size="12" fill="#191919">1884 / 1868</text>
+<text x="826.0" y="183.0" font-size="12" fill="#191919">-0.5 ns</text>
+<text x="28.0" y="214.5" font-size="12" fill="#191919">Level 2: latency p99</text>
+<line x1="574.5" y1="210.5" x2="582.1" y2="210.5" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="579.3" cy="210.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="214.5" font-size="12" fill="#191919">3.19 / 3.19</text>
+<text x="826.0" y="214.5" font-size="12" fill="#191919">-0.001 ms</text>
+<text x="28.0" y="246.0" font-size="12" fill="#191919">Level 3: StartWorkflow p50</text>
+<line x1="464.9" y1="242.0" x2="592.8" y2="242.0" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="554.4" cy="242.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="246.0" font-size="12" fill="#191919">17.2 / 17</text>
+<text x="826.0" y="246.0" font-size="12" fill="#191919">-0.2 ms</text>
+<text x="28.0" y="277.5" font-size="12" fill="#5c5c5c">A/A: StartWorkflow p50</text>
+<line x1="437.6" y1="273.5" x2="657.6" y2="273.5" stroke="#9a9a9a" stroke-width="2.5"/>
+<circle cx="476.5" cy="273.5" r="4.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="277.5" font-size="12" fill="#5c5c5c">17 / 16.2</text>
+<text x="826.0" y="277.5" font-size="12" fill="#5c5c5c">-0.8 ms</text>
+<text x="28.0" y="309.0" font-size="12" fill="#191919">Level 3: StartWorkflow p99</text>
+<line x1="536.0" y1="305.0" x2="646.0" y2="305.0" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="591.0" cy="305.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="309.0" font-size="12" fill="#191919">20 / 19.7</text>
+<text x="826.0" y="309.0" font-size="12" fill="#191919">+0.1 ms</text>
+<text x="28.0" y="340.5" font-size="12" fill="#5c5c5c">A/A: StartWorkflow p99</text>
+<line x1="412.5" y1="336.5" x2="602.3" y2="336.5" stroke="#9a9a9a" stroke-width="2.5"/>
+<circle cx="501.8" cy="336.5" r="4.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="340.5" font-size="12" fill="#5c5c5c">19.7 / 19.3</text>
+<text x="826.0" y="340.5" font-size="12" fill="#5c5c5c">-0.7 ms</text>
+<text x="28.0" y="372.0" font-size="12" fill="#191919">Level 3: one-shard closed-loop throughput</text>
+<line x1="580.0" y1="368.0" x2="602.1" y2="368.0" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="593.8" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="372.0" font-size="12" fill="#191919">79.5 / 79.9</text>
+<text x="826.0" y="372.0" font-size="12" fill="#191919">+0.5 /s</text>
+<text x="28.0" y="403.5" font-size="12" fill="#5c5c5c">A/A: one-shard closed-loop throughput</text>
+<line x1="574.5" y1="399.5" x2="602.0" y2="399.5" stroke="#9a9a9a" stroke-width="2.5"/>
+<circle cx="591.0" cy="399.5" r="4.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="712.0" y="403.5" font-size="12" fill="#5c5c5c">79.9 / 80.1</text>
+<text x="826.0" y="403.5" font-size="12" fill="#5c5c5c">+0.4 /s</text>
+</svg>

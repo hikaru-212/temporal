@@ -1,0 +1,11 @@
+layer,metric,unit,pairs,baseline,fix,paired_difference,ci95_low,ci95_high,evidence_class,source
+Level 1 microbenchmark,"retry client, AddHistoryTasks succeeds",ns,20,69.6,71.7,2.37,1.82,2.65,MEASURED,performance-review/results/tables.md
+Level 1 microbenchmark,"retry client, UpdateWorkflowExecution succeeds",ns,20,70.0,71.9,1.9,1.53,2.1,MEASURED,performance-review/results/tables.md
+Level 1 microbenchmark,shard AddTasks succeeds,ns,20,1884.0,1868.0,-0.5,-51.0,60.0,MEASURED,performance-review/results/tables.md
+"Level 2 simulated store, 200/s",latency p99,ms,10,3.19,3.19,-0.001,-0.008,0.003,MEASURED,performance-review/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A",StartWorkflowExecution p50,ms,10,17.2,17.0,-0.2,-0.9,0.1,MEASURED,performance-review/level3/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A","StartWorkflowExecution p50, A/A control (fix twice)",ms,10,17.0,16.2,-0.8,-1.1,0.6,MEASURED,performance-review/level3/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A",StartWorkflowExecution p99,ms,10,20.0,19.7,0.1,-0.4,0.6,MEASURED,performance-review/level3/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A","StartWorkflowExecution p99, A/A control (fix twice)",ms,10,19.7,19.3,-0.7,-1.5,0.2,MEASURED,performance-review/level3/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A",closed-loop throughput of one shard,1/s,10,79.5,79.9,0.5,0.0,0.8,MEASURED,performance-review/level3/results/tables.md
+"Level 3 PostgreSQL 13.5, Step A","closed-loop throughput of one shard, A/A control (fix twice)",1/s,10,79.9,80.1,0.4,-0.2,0.8,MEASURED,performance-review/level3/results/tables.md

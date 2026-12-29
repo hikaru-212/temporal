@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 710" width="960" height="710" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Sensitivity of the clearance time to arrival rate and service rate. Near the service rate, small changes of either rate move the clearance time a lot">
+<rect x="0.0" y="0.0" width="960.0" height="710.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Sensitivity of the clearance time to arrival rate and service rate</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">Near the service rate, small changes of either rate move the clearance time a lot</text>
+<line x1="28.0" y1="644.0" x2="932.0" y2="644.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="666.0" font-size="11.5" fill="#5c5c5c">ANALYTICAL (lines) and MEASURED (rings).  Lines: the unchanged single-writer model, median of 8 seeds. Scenarios, not confidence intervals.</text>
+<text x="28.0" y="682.0" font-size="11.5" fill="#5c5c5c">Rings: the 12 valid events of the final validation at 50/s. Clearance: from recovery until at most 4 unfinished requests for 1 s. Rates are per shard, per second.</text>
+<text x="28.0" y="698.0" font-size="11.5" fill="#5c5c5c">The model has not passed independent validation (six INCONCLUSIVE results). Data: data/sensitivity_model.csv, data/clearance_events.csv.</text>
+<text x="28.0" y="82.0" font-size="12" fill="#5c5c5c">Arrivals per second:</text>
+<line x1="160.0" y1="78.0" x2="178.0" y2="78.0" stroke="#84b9f3" stroke-width="3"/>
+<text x="184.0" y="82.0" font-size="12" fill="#191919">40/s</text>
+<line x1="234.8" y1="78.0" x2="252.8" y2="78.0" stroke="#338ced" stroke-width="3"/>
+<text x="258.8" y="82.0" font-size="12" fill="#191919">45/s</text>
+<line x1="309.6" y1="78.0" x2="327.6" y2="78.0" stroke="#1b64be" stroke-width="3"/>
+<text x="333.6" y="82.0" font-size="12" fill="#191919">50/s</text>
+<line x1="384.4" y1="78.0" x2="402.4" y2="78.0" stroke="#0e3d7e" stroke-width="3"/>
+<text x="408.4" y="82.0" font-size="12" fill="#191919">55/s</text>
+<circle cx="468.2" cy="78.0" r="4.5" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<text x="483.2" y="82.0" font-size="12" fill="#191919">Measured event at 50/s</text>
+<line x1="70.0" y1="312.0" x2="440.0" y2="312.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="316.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="70.0" y1="269.5" x2="440.0" y2="269.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="273.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">4</text>
+<line x1="70.0" y1="227.0" x2="440.0" y2="227.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="231.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">8</text>
+<line x1="70.0" y1="184.5" x2="440.0" y2="184.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="188.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">12</text>
+<line x1="70.0" y1="142.0" x2="440.0" y2="142.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="146.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">16</text>
+<line x1="70.0" y1="312.0" x2="440.0" y2="312.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="90.6" y1="312.0" x2="90.6" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="90.6" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">65</text>
+<line x1="193.3" y1="312.0" x2="193.3" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="193.3" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">70</text>
+<line x1="296.1" y1="312.0" x2="296.1" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="296.1" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">75</text>
+<line x1="398.9" y1="312.0" x2="398.9" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="398.9" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">80</text>
+<text x="255.0" y="348.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Service rate after recovery, requests/s</text>
+<text x="70.0" y="113.0" font-size="13" fill="#191919" font-weight="600">3 s hold, baseline</text>
+<text x="70.0" y="130.0" font-size="11.5" fill="#5c5c5c">Clearance time, s</text>
+<polyline points="88.5,278.0 152.2,281.2 183.1,283.3 228.3,285.4 306.4,287.6 384.5,290.8 429.7,291.8" fill="none" stroke="#84b9f3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="435.7" y="298.8" font-size="11" fill="#5c5c5c">40/s</text>
+<polyline points="88.5,263.1 152.2,269.5 183.1,272.7 228.3,275.9 306.4,280.1 384.5,284.4 429.7,285.4" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.5,239.8 152.2,251.4 183.1,256.8 228.3,262.1 306.4,269.5 384.5,274.8 429.7,278.0" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.5,190.9 152.2,219.6 183.1,229.1 228.3,240.8 306.4,253.6 384.5,263.1 429.7,267.4" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="435.7" y="267.4" font-size="11" fill="#5c5c5c">55/s</text>
+<circle cx="302.3" cy="258.9" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="283.7" cy="266.0" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="293.7" cy="249.4" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<line x1="530.0" y1="312.0" x2="900.0" y2="312.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="316.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="530.0" y1="269.5" x2="900.0" y2="269.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="273.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">4</text>
+<line x1="530.0" y1="227.0" x2="900.0" y2="227.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="231.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">8</text>
+<line x1="530.0" y1="184.5" x2="900.0" y2="184.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="188.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">12</text>
+<line x1="530.0" y1="142.0" x2="900.0" y2="142.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="146.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">16</text>
+<line x1="530.0" y1="312.0" x2="900.0" y2="312.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="550.6" y1="312.0" x2="550.6" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="550.6" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">65</text>
+<line x1="653.3" y1="312.0" x2="653.3" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="653.3" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">70</text>
+<line x1="756.1" y1="312.0" x2="756.1" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="756.1" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">75</text>
+<line x1="858.9" y1="312.0" x2="858.9" y2="316.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="858.9" y="330.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">80</text>
+<text x="715.0" y="348.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Service rate after recovery, requests/s</text>
+<text x="530.0" y="113.0" font-size="13" fill="#191919" font-weight="600">3 s hold, fix</text>
+<text x="530.0" y="130.0" font-size="11.5" fill="#5c5c5c">Clearance time, s</text>
+<polyline points="548.5,263.1 612.2,268.4 643.1,270.6 688.3,273.8 766.4,278.0 844.5,281.2 889.7,283.3" fill="none" stroke="#84b9f3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="895.7" y="290.3" font-size="11" fill="#5c5c5c">40/s</text>
+<polyline points="548.5,242.9 612.2,252.5 643.1,255.7 688.3,259.9 766.4,266.3 844.5,271.6 889.7,274.8" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="548.5,208.9 612.2,227.0 643.1,233.4 688.3,241.9 766.4,252.5 844.5,259.9 889.7,263.1" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="548.5,142.0 612.2,182.4 643.1,195.1 688.3,211.1 766.4,230.2 844.5,242.9 889.7,248.2" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="895.7" y="248.2" font-size="11" fill="#5c5c5c">55/s</text>
+<circle cx="757.1" cy="249.0" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="718.2" cy="244.7" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="721.1" cy="244.5" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<line x1="70.0" y1="572.0" x2="440.0" y2="572.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="576.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="70.0" y1="529.5" x2="440.0" y2="529.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="533.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">10</text>
+<line x1="70.0" y1="487.0" x2="440.0" y2="487.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="491.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">20</text>
+<line x1="70.0" y1="444.5" x2="440.0" y2="444.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="448.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">30</text>
+<line x1="70.0" y1="402.0" x2="440.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="406.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">40</text>
+<line x1="70.0" y1="572.0" x2="440.0" y2="572.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="90.6" y1="572.0" x2="90.6" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="90.6" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">65</text>
+<line x1="193.3" y1="572.0" x2="193.3" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="193.3" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">70</text>
+<line x1="296.1" y1="572.0" x2="296.1" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="296.1" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">75</text>
+<line x1="398.9" y1="572.0" x2="398.9" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="398.9" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">80</text>
+<text x="255.0" y="608.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Service rate after recovery, requests/s</text>
+<text x="70.0" y="373.0" font-size="13" fill="#191919" font-weight="600">8 s hold, baseline</text>
+<text x="70.0" y="390.0" font-size="11.5" fill="#5c5c5c">Clearance time, s</text>
+<polyline points="88.5,524.4 152.2,529.5 183.1,531.6 228.3,534.6 306.4,538.4 384.5,541.8 429.7,543.5" fill="none" stroke="#84b9f3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="435.7" y="550.5" font-size="11" fill="#5c5c5c">40/s</text>
+<polyline points="88.5,504.4 152.2,513.4 183.1,517.2 228.3,521.9 306.4,527.8 384.5,532.9 429.7,535.5" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.5,471.7 152.2,488.7 183.1,495.1 228.3,503.1 306.4,513.4 384.5,521.0 429.7,524.4" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88.5,406.2 152.2,444.9 183.1,458.1 228.3,473.4 306.4,491.7 384.5,504.0 429.7,509.9" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="435.7" y="509.9" font-size="11" fill="#5c5c5c">55/s</text>
+<circle cx="350.5" cy="516.4" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="290.4" cy="510.1" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="307.1" cy="514.0" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<line x1="530.0" y1="572.0" x2="900.0" y2="572.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="576.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="530.0" y1="529.5" x2="900.0" y2="529.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="533.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">10</text>
+<line x1="530.0" y1="487.0" x2="900.0" y2="487.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="491.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">20</text>
+<line x1="530.0" y1="444.5" x2="900.0" y2="444.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="448.5" font-size="11.5" fill="#5c5c5c" text-anchor="end">30</text>
+<line x1="530.0" y1="402.0" x2="900.0" y2="402.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="406.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">40</text>
+<line x1="530.0" y1="572.0" x2="900.0" y2="572.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="550.6" y1="572.0" x2="550.6" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="550.6" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">65</text>
+<line x1="653.3" y1="572.0" x2="653.3" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="653.3" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">70</text>
+<line x1="756.1" y1="572.0" x2="756.1" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="756.1" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">75</text>
+<line x1="858.9" y1="572.0" x2="858.9" y2="576.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="858.9" y="590.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">80</text>
+<text x="715.0" y="608.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Service rate after recovery, requests/s</text>
+<text x="530.0" y="373.0" font-size="13" fill="#191919" font-weight="600">8 s hold, fix</text>
+<text x="530.0" y="390.0" font-size="11.5" fill="#5c5c5c">Clearance time, s</text>
+<polyline points="548.5,537.1 612.2,540.5 643.1,542.2 688.3,544.4 766.4,547.4 844.5,549.9 889.7,551.2" fill="none" stroke="#84b9f3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="895.7" y="558.2" font-size="11" fill="#5c5c5c">40/s</text>
+<polyline points="548.5,522.7 612.2,529.1 643.1,531.6 688.3,535.0 766.4,539.7 844.5,543.5 889.7,545.2" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="548.5,499.3 612.2,511.2 643.1,515.9 688.3,521.9 766.4,529.1 844.5,534.6 889.7,537.6" fill="none" stroke="#1b64be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="548.5,451.7 612.2,479.4 643.1,489.1 688.3,500.2 766.4,513.4 844.5,522.3 889.7,526.5" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="895.7" y="526.5" font-size="11" fill="#5c5c5c">55/s</text>
+<circle cx="749.2" cy="527.7" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="751.5" cy="527.1" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+<circle cx="707.1" cy="523.8" r="4" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+</svg>

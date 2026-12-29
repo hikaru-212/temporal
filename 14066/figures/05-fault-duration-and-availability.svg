@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Fault duration and availability cost. Tested holds only: at 3 s requests waited; at 5.4 and 8 s the fix refused about 5.4 s worth of traffic">
+<rect x="0.0" y="0.0" width="960.0" height="560.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Fault duration and availability cost</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">Tested holds only: at 3 s requests waited; at 5.4 and 8 s the fix refused about 5.4 s worth of traffic</text>
+<line x1="28.0" y1="494.0" x2="932.0" y2="494.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="516.0" font-size="11.5" fill="#5c5c5c">MEASURED.  Left: 180 valid events of five campaigns (20, 40 or 50 requests/s; concurrency 1 and 8). Only 3, 5.4 and 8 s holds were run.</text>
+<text x="28.0" y="532.0" font-size="11.5" fill="#5c5c5c">Unit left: final failures of clients without retry / their arrival rate = seconds of failed traffic. This is not an outage duration.</text>
+<text x="28.0" y="548.0" font-size="11.5" fill="#5c5c5c">Right: 72 events at 20/s, concurrency 1 (Step B, Phase 1). Dot and first number: median event; line: range; "max": slowest event. Data: data/fault_events.csv.</text>
+<circle cx="37.0" cy="78.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="52.0" y="82.0" font-size="12" fill="#191919">Baseline (known correctness defect)</text>
+<circle cx="335.0" cy="78.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="350.0" y="82.0" font-size="12" fill="#191919">Fix</text>
+<line x1="70.0" y1="424.0" x2="470.0" y2="424.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="428.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="70.0" y1="354.0" x2="470.0" y2="354.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="358.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">2</text>
+<line x1="70.0" y1="284.0" x2="470.0" y2="284.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="288.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">4</text>
+<line x1="70.0" y1="214.0" x2="470.0" y2="214.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="218.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">6</text>
+<line x1="70.0" y1="144.0" x2="470.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="148.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">8</text>
+<line x1="70.0" y1="424.0" x2="470.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="70.0" y1="424.0" x2="70.0" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="70.0" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="203.3" y1="424.0" x2="203.3" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="203.3" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">3</text>
+<line x1="310.0" y1="424.0" x2="310.0" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="310.0" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">5.4</text>
+<line x1="425.6" y1="424.0" x2="425.6" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="425.6" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">8</text>
+<text x="270.0" y="460.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Seconds the database lock was held</text>
+<text x="70.0" y="115.0" font-size="13" fill="#191919" font-weight="600">Clients that do not retry</text>
+<text x="70.0" y="132.0" font-size="11.5" fill="#5c5c5c">Seconds of failed traffic per event</text>
+<line x1="292.2" y1="144.0" x2="292.2" y2="424.0" stroke="#5c5c5c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="286.2" y="156.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">UpdateShard</text>
+<text x="286.2" y="171.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">timeout, 5 s</text>
+<circle cx="196.3" cy="424.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="196.3" y="414.0" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<circle cx="303.0" cy="424.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="303.0" y="414.0" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<circle cx="418.6" cy="424.0" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="418.6" y="414.0" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<circle cx="210.3" cy="424.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="210.3" y="414.0" font-size="12" fill="#191919" text-anchor="middle">0</text>
+<line x1="317.0" y1="228.0" x2="317.0" y2="238.5" stroke="#257de0" stroke-width="3"/>
+<circle cx="317.0" cy="231.5" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="329.0" y="235.5" font-size="12" fill="#191919">5.5</text>
+<line x1="432.6" y1="228.0" x2="432.6" y2="238.5" stroke="#257de0" stroke-width="3"/>
+<circle cx="432.6" cy="236.4" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="444.6" y="240.4" font-size="12" fill="#191919">5.4</text>
+<line x1="530.0" y1="424.0" x2="930.0" y2="424.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="428.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="530.0" y1="377.3" x2="930.0" y2="377.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="381.3" font-size="11.5" fill="#5c5c5c" text-anchor="end">2</text>
+<line x1="530.0" y1="330.7" x2="930.0" y2="330.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="334.7" font-size="11.5" fill="#5c5c5c" text-anchor="end">4</text>
+<line x1="530.0" y1="284.0" x2="930.0" y2="284.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="288.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">6</text>
+<line x1="530.0" y1="237.3" x2="930.0" y2="237.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="241.3" font-size="11.5" fill="#5c5c5c" text-anchor="end">8</text>
+<line x1="530.0" y1="190.7" x2="930.0" y2="190.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="194.7" font-size="11.5" fill="#5c5c5c" text-anchor="end">10</text>
+<line x1="530.0" y1="144.0" x2="930.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="522.0" y="148.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">12</text>
+<line x1="530.0" y1="424.0" x2="930.0" y2="424.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="530.0" y1="424.0" x2="530.0" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="530.0" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="663.3" y1="424.0" x2="663.3" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="663.3" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">3</text>
+<line x1="770.0" y1="424.0" x2="770.0" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="770.0" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">5.4</text>
+<line x1="885.6" y1="424.0" x2="885.6" y2="428.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="885.6" y="442.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">8</text>
+<text x="730.0" y="460.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Seconds the database lock was held</text>
+<text x="530.0" y="115.0" font-size="13" fill="#191919" font-weight="600">Go SDK clients (10 s budget per call)</text>
+<text x="530.0" y="132.0" font-size="11.5" fill="#5c5c5c">Slowest successful SDK request per event, s</text>
+<line x1="752.2" y1="144.0" x2="752.2" y2="424.0" stroke="#5c5c5c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="746.2" y="156.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">UpdateShard</text>
+<text x="746.2" y="171.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">timeout, 5 s</text>
+<line x1="656.3" y1="373.6" x2="656.3" y2="378.2" stroke="#f47230" stroke-width="3"/>
+<circle cx="656.3" cy="376.3" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="668.3" y="380.3" font-size="12" fill="#191919">2.0</text>
+<line x1="763.0" y1="314.1" x2="763.0" y2="322.3" stroke="#f47230" stroke-width="3"/>
+<circle cx="763.0" cy="317.9" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="775.0" y="321.9" font-size="12" fill="#191919">4.5</text>
+<line x1="878.6" y1="256.5" x2="878.6" y2="261.5" stroke="#f47230" stroke-width="3"/>
+<circle cx="878.6" cy="259.4" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.2"/>
+<text x="890.6" y="263.4" font-size="12" fill="#191919">7.1</text>
+<text x="878.6" y="278.5" font-size="12" fill="#191919" text-anchor="middle">max 7.2</text>
+<line x1="670.3" y1="350.6" x2="670.3" y2="354.1" stroke="#257de0" stroke-width="3"/>
+<circle cx="670.3" cy="353.7" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="682.3" y="357.7" font-size="12" fill="#191919">3.0</text>
+<line x1="777.0" y1="264.9" x2="777.0" y2="279.5" stroke="#257de0" stroke-width="3"/>
+<circle cx="777.0" cy="272.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="789.0" y="276.0" font-size="12" fill="#191919">6.5</text>
+<line x1="892.6" y1="200.9" x2="892.6" y2="222.9" stroke="#257de0" stroke-width="3"/>
+<circle cx="892.6" cy="217.4" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.2"/>
+<text x="904.6" y="221.4" font-size="12" fill="#191919">8.9</text>
+<text x="892.6" y="191.9" font-size="12" fill="#191919" text-anchor="middle">max 9.6</text>
+</svg>

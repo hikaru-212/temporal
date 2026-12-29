@@ -1,0 +1,5 @@
+process,version,instrumented,closed_loop_per_s_run1,closed_loop_per_s_run2,service_rate_median_per_s,clearance_median_s,healthy_50_per_s_p50_ms,healthy_50_per_s_p95_ms,evidence_class,source
+I-base,baseline,yes,72.499,74.5,72.818,2.599,16.047,19.106,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+P-base,baseline,no,74.399,75.599,74.877,2.375,16.109,20.1,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+I-fix,fix,yes,75.1,74.147,72.607,3.691,15.969,18.925,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+P-fix,fix,no,74.799,75.3,75.585,3.431,15.932,19.317,MEASURED,decision-framework/phase2-cal/raw/main/report.json

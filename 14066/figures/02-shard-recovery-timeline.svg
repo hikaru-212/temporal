@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Shard recovery timeline: lock held for 8 s, fix. The first UpdateShard hits the 5 s timeout; the second waits until the old transaction ends">
+<rect x="0.0" y="0.0" width="960.0" height="620.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Shard recovery timeline: lock held for 8 s, fix</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">The first UpdateShard hits the 5 s timeout; the second waits until the old transaction ends</text>
+<line x1="28.0" y1="554.0" x2="932.0" y2="554.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="576.0" font-size="11.5" fill="#5c5c5c">MEASURED.  One event: process V1-fix, event 1 of the final validation (a valid process; 50 requests/s on shard 1, shardIOConcurrency 1, PostgreSQL 13.5).</text>
+<text x="28.0" y="592.0" font-size="11.5" fill="#5c5c5c">Units: seconds after the affected request was sent; number of unfinished shard-1 requests, sampled every 0.2 s. The lock hold is an input, not a finding.</text>
+<text x="28.0" y="608.0" font-size="11.5" fill="#5c5c5c">Data: data/recovery_timeline.csv, data/backlog_series.csv.</text>
+<line x1="190.0" y1="496.0" x2="920.0" y2="496.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="182.0" y="500.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">0</text>
+<line x1="190.0" y1="442.7" x2="920.0" y2="442.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="182.0" y="446.7" font-size="11.5" fill="#5c5c5c" text-anchor="end">100</text>
+<line x1="190.0" y1="389.3" x2="920.0" y2="389.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="182.0" y="393.3" font-size="11.5" fill="#5c5c5c" text-anchor="end">200</text>
+<line x1="190.0" y1="336.0" x2="920.0" y2="336.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="182.0" y="340.0" font-size="11.5" fill="#5c5c5c" text-anchor="end">300</text>
+<line x1="190.0" y1="496.0" x2="920.0" y2="496.0" stroke="#9a9a9a" stroke-width="1"/>
+<line x1="190.0" y1="496.0" x2="190.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="190.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">0</text>
+<line x1="263.0" y1="496.0" x2="263.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="263.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">1</text>
+<line x1="336.0" y1="496.0" x2="336.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="336.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">2</text>
+<line x1="409.0" y1="496.0" x2="409.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="409.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">3</text>
+<line x1="482.0" y1="496.0" x2="482.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="482.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">4</text>
+<line x1="555.0" y1="496.0" x2="555.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="555.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">5</text>
+<line x1="628.0" y1="496.0" x2="628.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="628.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">6</text>
+<line x1="701.0" y1="496.0" x2="701.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="701.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">7</text>
+<line x1="774.0" y1="496.0" x2="774.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="774.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">8</text>
+<line x1="847.0" y1="496.0" x2="847.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="847.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">9</text>
+<line x1="920.0" y1="496.0" x2="920.0" y2="500.0" stroke="#9a9a9a" stroke-width="1"/>
+<text x="920.0" y="514.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">10</text>
+<text x="555.0" y="532.0" font-size="12" fill="#5c5c5c" text-anchor="middle">Seconds after the affected request</text>
+<text x="28.0" y="412.0" font-size="12.5" fill="#191919" font-weight="600">Unfinished</text>
+<text x="28.0" y="428.0" font-size="11.5" fill="#5c5c5c">requests, shard 1</text>
+<text x="28.0" y="97.0" font-size="12.5" fill="#191919" font-weight="600">Old transaction</text>
+<text x="28.0" y="113.0" font-size="11.5" fill="#5c5c5c">holds the shard row lock</text>
+<line x1="190.0" y1="126.0" x2="920.0" y2="126.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="155.0" font-size="12.5" fill="#191919" font-weight="600">Shard state</text>
+<text x="28.0" y="171.0" font-size="11.5" fill="#5c5c5c">one shard, all requests</text>
+<line x1="190.0" y1="184.0" x2="920.0" y2="184.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="213.0" font-size="12.5" fill="#191919" font-weight="600">UpdateShard</text>
+<text x="28.0" y="229.0" font-size="11.5" fill="#5c5c5c">needs the same row lock</text>
+<line x1="190.0" y1="242.0" x2="920.0" y2="242.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="271.0" font-size="12.5" fill="#191919" font-weight="600">Refusals</text>
+<text x="28.0" y="287.0" font-size="11.5" fill="#5c5c5c">requests without retry</text>
+<line x1="190.0" y1="300.0" x2="920.0" y2="300.0" stroke="#e6e6e6" stroke-width="1"/>
+<rect x="192.2" y="86.0" width="584.0" height="24.0" fill="#8d8d8d" rx="3"/>
+<text x="198.8" y="103.0" font-size="12" fill="#ffffff">COMMIT held open</text>
+<rect x="190.0" y="144.0" width="5.6" height="24.0" fill="#257de0" rx="3"/>
+<rect x="195.6" y="144.0" width="580.8" height="24.0" fill="#cce3fd" rx="3"/>
+<rect x="776.4" y="144.0" width="143.6" height="24.0" fill="#257de0" rx="3"/>
+<text x="204.6" y="161.0" font-size="12" fill="#191919">Acquiring for 7.96 s: every request waits or is refused</text>
+<text x="785.0" y="161.0" font-size="12" fill="#ffffff">Acquired</text>
+<rect x="195.6" y="202.0" width="365.2" height="24.0" fill="#84b9f3" rx="3"/>
+<text x="204.6" y="219.0" font-size="12" fill="#191919">call 1: waits, canceled after 5 s</text>
+<rect x="628.7" y="202.0" width="147.6" height="24.0" fill="#84b9f3" rx="3"/>
+<text x="635.3" y="219.0" font-size="12" fill="#191919">call 2: waits</text>
+<text x="594.4" y="219.0" font-size="11.5" fill="#5c5c5c" text-anchor="middle">backoff</text>
+<rect x="590.4" y="260.0" width="32.5" height="24.0" fill="#dc3c3d" rx="3"/>
+<text x="582.7" y="277.0" font-size="12" fill="#191919" text-anchor="end">135 requests refused in 0.45 s</text>
+<line x1="776.2" y1="78.0" x2="776.2" y2="336.0" stroke="#5c5c5c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="190.0,495.5 204.6,490.7 219.2,485.3 233.8,480.0 248.4,474.7 263.0,469.3 277.6,464.0 292.2,458.7 306.8,453.3 321.4,448.0 336.0,442.7 350.6,437.3 365.2,432.0 379.8,426.7 394.4,421.3 409.0,416.0 423.6,410.7 438.2,405.3 452.8,400.0 467.4,394.7 482.0,389.3 496.6,384.0 511.2,378.7 525.8,373.3 540.4,368.0 555.0,362.7 569.6,357.3 584.2,352.0 598.8,366.9 613.4,402.1 628.0,408.0 642.6,402.7 657.2,397.3 671.8,392.0 686.4,386.7 701.0,381.3 715.6,376.0 730.2,370.7 744.8,365.3 759.4,360.0 774.0,354.7 788.6,355.2 803.2,357.9 817.8,360.5 832.4,362.7 847.0,364.8 861.6,366.9 876.2,369.6 890.8,372.3 905.4,374.9 920.0,377.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="781.3" y="310.0" font-size="11.5" fill="#5c5c5c">lock released,</text>
+<text x="781.3" y="325.0" font-size="11.5" fill="#5c5c5c">Acquired 2.9 ms later</text>
+</svg>

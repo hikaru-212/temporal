@@ -1,0 +1,187 @@
+campaign,process,version,instrumented,valid_for_verdict,io_concurrency,shard1_rate_per_s,event,hold_s,arrivals_during_hold,done_within_500ms_pct,other_commits_during_hold,recovery_periods,updateshard_calls,updateshard_timeouts,backoff_ms,acquiring_total_ms,release_to_acquired_ms,raw_requests,raw_final_failures,raw_equivalent_s,sdk_requests,sdk_final_failures,slowest_sdk_success_ms,evidence_class,source
+Step B,fault-base-0,baseline,no,yes,1,20,0,3.0,60,31.67,18,0,0,0,,,,50,0,0.0,50,0,2044.856,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-0,baseline,no,yes,1,20,0,8.0,160,12.5,19,0,0,0,,,,100,0,0.0,100,0,7044.697,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-0,baseline,no,yes,1,20,0,5.4,108,18.52,19,0,0,0,,,,74,0,0.0,74,0,4447.103,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-0,baseline,no,yes,1,20,1,8.0,160,8.75,16,0,0,0,,,,100,0,0.0,101,0,7178.888,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-0,baseline,no,yes,1,20,1,5.4,108,19.44,20,0,0,0,,,,74,0,0.0,74,0,4360.288,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-0,baseline,no,yes,1,20,1,3.0,60,30.0,17,0,0,0,,,,50,0,0.0,50,0,2147.851,MEASURED,performance-review/level3/results-b/formal2/fault-base-0.log
+Step B,fault-base-1,baseline,no,yes,1,20,0,8.0,160,12.5,19,0,0,0,,,,100,0,0.0,100,0,7047.399,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-1,baseline,no,yes,1,20,0,5.4,108,16.67,17,0,0,0,,,,74,0,0.0,74,0,4550.564,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-1,baseline,no,yes,1,20,0,3.0,60,31.67,18,0,0,0,,,,50,0,0.0,50,0,2029.606,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-1,baseline,no,yes,1,20,1,5.4,108,16.67,17,0,0,0,,,,74,0,0.0,74,0,4530.14,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-1,baseline,no,yes,1,20,1,3.0,60,35.0,20,0,0,0,,,,50,0,0.0,50,0,1963.121,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-1,baseline,no,yes,1,20,1,8.0,160,12.5,19,0,0,0,,,,100,0,0.0,100,0,7052.276,MEASURED,performance-review/level3/results-b/formal2/fault-base-1.log
+Step B,fault-base-2,baseline,no,yes,1,20,0,5.4,108,16.67,17,0,0,0,,,,74,0,0.0,74,0,4551.366,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-2,baseline,no,yes,1,20,0,3.0,60,28.33,16,0,0,0,,,,50,0,0.0,50,0,2157.68,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-2,baseline,no,yes,1,20,0,8.0,160,11.25,17,0,0,0,,,,100,0,0.0,100,0,7140.59,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-2,baseline,no,yes,1,20,1,3.0,60,33.33,19,0,0,0,,,,50,0,0.0,50,0,2049.2,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-2,baseline,no,yes,1,20,1,8.0,160,11.88,18,0,0,0,,,,100,0,0.0,100,0,7059.729,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-2,baseline,no,yes,1,20,1,5.4,108,15.74,16,0,0,0,,,,74,0,0.0,74,0,4553.084,MEASURED,performance-review/level3/results-b/formal2/fault-base-2.log
+Step B,fault-base-3,baseline,no,yes,1,20,0,3.0,60,33.33,19,0,0,0,,,,50,0,0.0,50,0,2045.256,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-base-3,baseline,no,yes,1,20,0,8.0,160,13.12,20,0,0,0,,,,100,0,0.0,100,0,6964.679,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-base-3,baseline,no,yes,1,20,0,5.4,108,15.74,16,0,0,0,,,,74,0,0.0,74,0,4549.404,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-base-3,baseline,no,yes,1,20,1,3.0,60,35.0,20,0,0,0,,,,50,0,0.0,50,0,1963.981,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-base-3,baseline,no,yes,1,20,1,8.0,160,11.88,18,0,0,0,,,,100,0,0.0,100,0,7059.716,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-base-3,baseline,no,yes,1,20,1,5.4,108,16.67,17,0,0,0,,,,74,0,0.0,74,0,4546.345,MEASURED,performance-review/level3/results-b/formal2/fault-base-3.log
+Step B,fault-fix-0,fix,no,yes,1,20,0,3.0,60,0.0,0,1,1,0,,2961.318,3.051,50,0,0.0,50,0,2998.618,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-0,fix,no,yes,1,20,0,8.0,160,0.0,0,1,2,1,890.472,7957.251,4.272,100,55,5.5,100,0,8653.906,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-0,fix,no,yes,1,20,0,5.4,108,0.0,0,1,2,1,807.507,5814.106,463.008,78,53,5.3,79,0,6556.89,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-0,fix,no,yes,1,20,1,8.0,160,0.0,0,1,2,1,942.377,7978.269,22.622,100,55,5.5,100,0,8793.438,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-0,fix,no,yes,1,20,1,5.4,108,0.0,0,1,2,1,907.348,5915.761,561.07,79,54,5.4,80,0,6438.066,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-0,fix,no,yes,1,20,1,3.0,60,0.0,0,1,1,0,,2954.046,3.122,50,0,0.0,50,0,2997.717,MEASURED,performance-review/level3/results-b/formal2/fault-fix-0.log
+Step B,fault-fix-1,fix,no,yes,1,20,0,8.0,160,0.0,0,1,2,1,828.9,7956.891,3.737,100,54,5.4,100,0,8777.14,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-1,fix,no,yes,1,20,0,5.4,108,0.0,0,1,2,1,976.596,5981.712,628.386,80,55,5.5,80,0,6527.35,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-1,fix,no,yes,1,20,0,3.0,60,0.0,0,1,1,0,,2955.893,3.811,50,0,0.0,50,0,3133.529,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-1,fix,no,yes,1,20,1,5.4,108,0.0,0,1,2,1,997.663,6004.481,650.428,80,56,5.6,81,0,6192.348,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-1,fix,no,yes,1,20,1,3.0,60,1.67,0,1,1,0,,2961.968,3.04,50,0,0.0,50,0,3014.884,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-1,fix,no,yes,1,20,1,8.0,160,0.0,0,1,2,1,821.047,7962.373,3.112,100,53,5.3,100,0,8617.222,MEASURED,performance-review/level3/results-b/formal2/fault-fix-1.log
+Step B,fault-fix-2,fix,no,yes,1,20,0,5.4,108,0.0,0,1,2,1,975.822,5983.639,626.199,80,56,5.6,81,0,6537.705,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-2,fix,no,yes,1,20,0,3.0,60,0.0,0,1,1,0,,2962.149,3.095,50,0,0.0,50,0,3063.785,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-2,fix,no,yes,1,20,0,8.0,160,0.0,0,1,2,1,937.713,7960.12,4.083,100,55,5.5,100,0,9076.98,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-2,fix,no,yes,1,20,1,3.0,60,0.0,0,1,1,0,,2957.641,4.063,50,0,0.0,50,0,3146.001,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-2,fix,no,yes,1,20,1,8.0,160,0.0,0,1,2,1,905.943,7958.937,3.887,100,55,5.5,100,0,9500.769,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-2,fix,no,yes,1,20,1,5.4,108,0.0,0,1,2,1,876.068,5884.351,525.622,79,55,5.5,80,0,6286.827,MEASURED,performance-review/level3/results-b/formal2/fault-fix-2.log
+Step B,fault-fix-3,fix,no,yes,1,20,0,3.0,60,0.0,0,1,1,0,,2961.714,4.513,50,0,0.0,50,0,3004.809,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Step B,fault-fix-3,fix,no,yes,1,20,0,8.0,160,0.0,0,1,2,1,927.24,7956.474,2.812,100,55,5.5,100,0,9153.062,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Step B,fault-fix-3,fix,no,yes,1,20,0,5.4,108,0.0,0,1,2,1,979.778,5986.298,626.157,80,55,5.5,81,0,6817.078,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Step B,fault-fix-3,fix,no,yes,1,20,1,3.0,60,1.67,0,1,1,0,,2961.06,3.203,50,0,0.0,50,0,3066.785,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Step B,fault-fix-3,fix,no,yes,1,20,1,8.0,160,0.0,0,1,2,1,849.393,7960.59,4.236,100,53,5.3,100,0,8788.241,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Step B,fault-fix-3,fix,no,yes,1,20,1,5.4,108,0.0,0,1,2,1,841.95,5848.737,497.464,79,54,5.4,79,0,6341.581,MEASURED,performance-review/level3/results-b/formal2/fault-fix-3.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,0,3.0,60,30.0,17,0,0,0,,,,50,0,0.0,50,0,2151.365,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,0,8.0,160,13.12,20,0,0,0,,,,100,0,0.0,100,0,6963.423,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,0,5.4,108,16.67,17,0,0,0,,,,74,0,0.0,74,0,4548.474,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,1,8.0,160,10.62,16,0,0,0,,,,100,0,0.0,100,0,7156.149,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,1,5.4,108,15.74,16,0,0,0,,,,74,0,0.0,74,0,4559.438,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,1,3.0,60,28.33,16,0,0,0,,,,50,0,0.0,50,0,2160.19,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,2,5.4,108,12.04,12,0,0,0,,,,74,0,0.0,74,0,4708.539,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,2,3.0,60,33.33,19,0,0,0,,,,50,0,0.0,50,0,2039.343,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,2,8.0,160,11.88,18,0,0,0,,,,100,0,0.0,100,0,7052.378,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,3,3.0,60,33.33,19,0,0,0,,,,50,0,0.0,50,0,2041.822,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,3,8.0,160,11.25,17,0,0,0,,,,100,0,0.0,100,0,7143.488,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-base-0,baseline,no,yes,1,20,3,5.4,108,18.52,19,0,0,0,,,,74,0,0.0,74,0,4447.562,MEASURED,decision-framework/phase1/raw/io1-base-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,0,3.0,60,0.0,0,1,1,0,,2959.83,4.662,50,0,0.0,50,0,3014.722,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,0,8.0,160,0.0,0,1,2,1,841.153,7962.086,3.021,100,53,5.3,100,0,8743.88,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,0,5.4,108,0.0,0,1,2,1,923.215,5928.72,576.524,80,55,5.5,80,0,6255.381,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,1,8.0,160,0.0,0,1,2,1,982.539,7959.559,4.234,100,56,5.6,100,0,8913.617,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,1,5.4,108,0.0,0,1,2,1,971.272,5978.799,626.316,80,55,5.5,81,0,6732.131,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,1,3.0,60,0.0,0,1,1,0,,2961.381,3.469,50,0,0.0,50,0,3013.805,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,2,5.4,108,0.0,0,1,2,1,861.873,5868.672,516.144,79,54,5.4,79,0,6500.862,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,2,3.0,60,0.0,0,1,1,0,,2957.038,3.86,50,0,0.0,50,0,2999.283,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,2,8.0,160,0.0,0,1,2,1,955.494,7958.953,4.735,100,55,5.5,100,0,9179.071,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,3,3.0,60,0.0,0,1,1,0,,2956.246,3.83,50,0,0.0,50,0,2997.995,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,3,8.0,160,0.0,0,1,2,1,819.103,7960.681,4.248,100,54,5.4,100,0,9560.206,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io1-fix-0,fix,no,yes,1,20,3,5.4,108,0.0,0,1,2,1,945.76,5951.721,601.117,80,55,5.5,80,0,6666.485,MEASURED,decision-framework/phase1/raw/io1-fix-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,0,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,44.531,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,0,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,34.714,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,0,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,46.431,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,1,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,38.881,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,1,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,33.363,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,1,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,21.592,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,2,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,44.603,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,2,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,22.814,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,2,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,31.478,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,3,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,21.659,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,3,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,43.182,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-0,baseline,no,yes,8,20,3,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,52.941,MEASURED,decision-framework/phase1/raw/io8-base-0.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,0,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,53.732,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,0,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,41.647,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,0,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,26.33,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,1,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,31.458,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,1,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,17.596,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,1,8.0,160,95.62,144,1,1,0,,784.603,52.017,100,0,0.0,101,0,755.478,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,2,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,22.427,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,2,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,41.447,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,2,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,46.876,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,3,3.0,60,100.0,59,0,0,0,,,,50,0,0.0,50,0,20.919,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,3,8.0,160,100.0,159,0,0,0,,,,100,0,0.0,100,0,37.581,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-base-1,baseline,no,yes,8,20,3,5.4,108,100.0,107,0,0,0,,,,74,0,0.0,74,0,32.141,MEASURED,decision-framework/phase1/raw/io8-base-1.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,0,3.0,60,16.67,0,1,1,0,,2960.58,3.09,50,0,0.0,50,0,2974.721,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,0,8.0,160,4.38,0,1,2,1,854.817,7958.211,4.437,100,53,5.3,100,0,8000.46,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,0,5.4,108,0.93,0,1,2,1,908.938,5915.952,563.631,79,55,5.5,80,0,5904.693,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,1,8.0,160,5.0,0,1,2,1,833.924,7957.987,3.246,100,53,5.3,100,0,8113.048,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,1,5.4,108,0.0,0,1,2,1,939.611,5949.364,593.813,80,55,5.5,80,0,5938.532,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,1,3.0,60,18.33,0,1,1,0,,2955.433,2.819,50,0,0.0,50,0,2893.101,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,2,5.4,108,0.93,0,1,2,1,921.315,5928.63,577.885,79,55,5.5,80,0,5881.963,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,2,3.0,60,16.67,0,1,1,0,,2959.752,3.507,50,0,0.0,50,0,2972.807,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,2,8.0,160,4.38,0,1,2,1,990.856,7962.54,3.489,100,55,5.5,100,0,8068.424,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,3,3.0,60,11.67,0,1,1,0,,2957.866,3.153,50,0,0.0,50,0,2974.269,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,3,8.0,160,5.62,0,1,2,1,834.138,7958.235,2.712,100,53,5.3,100,0,7889.515,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-0,fix,no,yes,8,20,3,5.4,108,0.0,0,1,2,1,965.277,5974.092,616.945,80,55,5.5,80,0,5928.925,MEASURED,decision-framework/phase1/raw/io8-fix-0.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,0,8.0,160,5.0,0,1,2,1,831.368,7956.407,2.986,100,53,5.3,100,0,8125.643,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,0,5.4,108,0.0,0,1,2,1,873.448,5881.995,524.309,79,54,5.4,79,0,5860.623,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,0,3.0,60,16.67,0,1,1,0,,2955.62,3.556,50,0,0.0,50,0,2893.335,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,1,5.4,108,0.93,0,1,2,1,958.026,5964.19,612.449,80,55,5.5,80,0,5914.469,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,1,3.0,60,16.67,0,1,1,0,,2959.687,3.523,50,0,0.0,50,0,2973.847,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,1,8.0,160,4.38,0,1,2,1,873.037,7962.566,3.66,100,54,5.4,100,0,8002.827,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,2,3.0,60,13.33,0,1,1,0,,2957.981,3.391,50,0,0.0,50,0,2975.907,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,2,8.0,160,5.0,0,1,2,1,949.725,7960.2,3.868,100,55,5.5,100,0,8085.897,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,2,5.4,108,0.0,0,1,2,1,882.34,5891.624,538.282,79,55,5.5,80,0,5894.663,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,3,3.0,60,15.0,0,1,1,0,,2957.852,2.91,50,0,0.0,50,0,2975.349,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,3,8.0,160,5.62,0,1,2,1,930.761,7960.418,3.191,100,55,5.5,100,0,8014.439,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+Phase 1,io8-fix-1,fix,no,yes,8,20,3,5.4,108,0.0,0,1,2,1,802.116,5810.038,456.183,78,53,5.3,79,0,5817.118,MEASURED,decision-framework/phase1/raw/io8-fix-1.log
+P/I,I-base-0,baseline,yes,yes,8,40,0,3.0,120,100.0,117,0,0,0,,,,90,0,0.0,90,0,46.828,MEASURED,decision-framework/phase2-pi/raw/main/I-base-0.log
+P/I,I-base-0,baseline,yes,yes,8,40,0,8.0,320,100.0,317,0,0,0,,,,190,0,0.0,190,0,54.474,MEASURED,decision-framework/phase2-pi/raw/main/I-base-0.log
+P/I,I-base-0,baseline,yes,yes,8,40,1,8.0,320,100.0,317,0,0,0,,,,190,0,0.0,191,0,38.3,MEASURED,decision-framework/phase2-pi/raw/main/I-base-0.log
+P/I,I-base-0,baseline,yes,yes,8,40,1,3.0,120,100.0,117,0,0,0,,,,90,0,0.0,91,0,39.309,MEASURED,decision-framework/phase2-pi/raw/main/I-base-0.log
+P/I,I-base-1,baseline,yes,yes,8,40,0,8.0,320,100.0,317,0,0,0,,,,190,0,0.0,190,0,65.405,MEASURED,decision-framework/phase2-pi/raw/main/I-base-1.log
+P/I,I-base-1,baseline,yes,yes,8,40,0,3.0,120,100.0,115,0,0,0,,,,90,0,0.0,90,0,50.265,MEASURED,decision-framework/phase2-pi/raw/main/I-base-1.log
+P/I,I-base-1,baseline,yes,yes,8,40,1,3.0,120,100.0,117,0,0,0,,,,90,0,0.0,90,0,34.939,MEASURED,decision-framework/phase2-pi/raw/main/I-base-1.log
+P/I,I-base-1,baseline,yes,yes,8,40,1,8.0,320,100.0,317,0,0,0,,,,190,0,0.0,190,0,46.988,MEASURED,decision-framework/phase2-pi/raw/main/I-base-1.log
+P/I,I-fix-0,fix,yes,yes,8,40,0,3.0,120,10.83,0,1,1,0,,2958.231,3.2,187,0,0.0,188,0,3034.637,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-0.log
+P/I,I-fix-0,fix,yes,yes,8,40,0,8.0,320,0.31,0,1,2,1,981.061,7963.526,4.175,292,107,5.35,293,0,8431.076,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-0.log
+P/I,I-fix-0,fix,yes,yes,8,40,1,8.0,320,0.62,0,1,2,1,919.8,7956.402,4.859,292,106,5.3,293,0,8172.031,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-0.log
+P/I,I-fix-0,fix,yes,yes,8,40,1,3.0,120,10.83,0,1,1,0,,2958.484,3.737,192,0,0.0,193,0,2965.477,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-0.log
+P/I,I-fix-1,fix,yes,yes,8,40,0,8.0,320,1.56,0,1,2,1,935.562,7954.34,3.301,292,107,5.35,293,0,8384.652,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-1.log
+P/I,I-fix-1,fix,yes,yes,8,40,0,3.0,120,15.83,0,1,1,0,,2955.347,3.657,186,0,0.0,187,0,2965.397,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-1.log
+P/I,I-fix-1,fix,yes,yes,8,40,1,3.0,120,16.67,0,1,1,0,,2956.773,3.172,187,0,0.0,187,0,2973.226,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-1.log
+P/I,I-fix-1,fix,yes,yes,8,40,1,8.0,320,0.94,0,1,2,1,916.171,7962.207,5.997,291,106,5.3,292,0,8406.809,MEASURED,decision-framework/phase2-pi/raw/main/I-fix-1.log
+P/I,P-base-0,baseline,no,yes,8,40,0,3.0,120,100.0,117,0,0,0,,,,90,0,0.0,90,0,49.367,MEASURED,decision-framework/phase2-pi/raw/main/P-base-0.log
+P/I,P-base-0,baseline,no,yes,8,40,0,8.0,320,100.0,317,0,0,0,,,,190,0,0.0,190,0,50.281,MEASURED,decision-framework/phase2-pi/raw/main/P-base-0.log
+P/I,P-base-0,baseline,no,yes,8,40,1,8.0,320,100.0,316,0,0,0,,,,190,0,0.0,190,0,61.464,MEASURED,decision-framework/phase2-pi/raw/main/P-base-0.log
+P/I,P-base-0,baseline,no,yes,8,40,1,3.0,120,100.0,117,0,0,0,,,,90,0,0.0,90,0,70.422,MEASURED,decision-framework/phase2-pi/raw/main/P-base-0.log
+P/I,P-base-1,baseline,no,yes,8,40,0,8.0,320,100.0,317,0,0,0,,,,287,0,0.0,287,0,58.624,MEASURED,decision-framework/phase2-pi/raw/main/P-base-1.log
+P/I,P-base-1,baseline,no,yes,8,40,0,3.0,120,100.0,117,0,0,0,,,,183,0,0.0,184,0,50.279,MEASURED,decision-framework/phase2-pi/raw/main/P-base-1.log
+P/I,P-base-1,baseline,no,yes,8,40,1,3.0,120,100.0,117,0,0,0,,,,183,0,0.0,184,0,43.477,MEASURED,decision-framework/phase2-pi/raw/main/P-base-1.log
+P/I,P-base-1,baseline,no,yes,8,40,1,8.0,320,100.0,317,0,0,0,,,,286,0,0.0,287,0,42.796,MEASURED,decision-framework/phase2-pi/raw/main/P-base-1.log
+P/I,P-fix-0,fix,no,yes,8,40,0,3.0,120,8.33,0,1,1,0,,2958.35,3.81,187,0,0.0,187,0,2967.739,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-0.log
+P/I,P-fix-0,fix,no,yes,8,40,0,8.0,320,5.62,0,1,2,1,984.195,7959.746,4.033,292,107,5.35,292,0,8396.78,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-0.log
+P/I,P-fix-0,fix,no,yes,8,40,1,8.0,320,2.5,0,1,2,1,963.756,7953.487,3.689,292,107,5.35,293,0,8217.458,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-0.log
+P/I,P-fix-0,fix,no,yes,8,40,1,3.0,120,14.17,0,1,1,0,,2956.468,4.533,187,0,0.0,188,0,2965.06,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-0.log
+P/I,P-fix-1,fix,no,yes,8,40,0,8.0,320,1.88,0,1,2,1,822.393,7955.488,3.492,293,106,5.3,294,0,8258.988,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-1.log
+P/I,P-fix-1,fix,no,yes,8,40,0,3.0,120,10.0,0,1,1,0,,2960.123,3.754,187,0,0.0,187,0,2969.632,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-1.log
+P/I,P-fix-1,fix,no,yes,8,40,1,3.0,120,15.0,0,1,1,0,,2958.795,3.425,187,0,0.0,187,0,2966.562,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-1.log
+P/I,P-fix-1,fix,no,yes,8,40,1,8.0,320,1.88,0,1,2,1,900.252,7960.107,3.397,292,107,5.35,292,0,8390.783,MEASURED,decision-framework/phase2-pi/raw/main/P-fix-1.log
+Calibration,I-base,baseline,yes,yes,1,40,0,3.0,121,28.93,32,0,0,0,,,,359,0,0.0,360,0,2183.222,MEASURED,decision-framework/phase2-cal/raw/main/I-base.log
+Calibration,I-base,baseline,yes,yes,1,40,1,3.0,121,33.88,39,0,0,0,,,,359,0,0.0,360,0,2043.749,MEASURED,decision-framework/phase2-cal/raw/main/I-base.log
+Calibration,I-base,baseline,yes,yes,1,40,2,3.0,121,29.75,34,0,0,0,,,,359,0,0.0,360,0,2176.698,MEASURED,decision-framework/phase2-cal/raw/main/I-base.log
+Calibration,I-base,baseline,yes,yes,1,40,3,3.0,121,29.75,34,0,0,0,,,,359,0,0.0,360,0,2175.089,MEASURED,decision-framework/phase2-cal/raw/main/I-base.log
+Calibration,I-fix,fix,yes,yes,1,40,0,3.0,121,0.0,0,1,1,0,,2961.818,3.664,359,0,0.0,360,0,3530.928,MEASURED,decision-framework/phase2-cal/raw/main/I-fix.log
+Calibration,I-fix,fix,yes,yes,1,40,1,3.0,121,0.0,0,1,1,0,,2957.99,2.498,359,0,0.0,360,0,3043.667,MEASURED,decision-framework/phase2-cal/raw/main/I-fix.log
+Calibration,I-fix,fix,yes,yes,1,40,2,3.0,121,0.0,0,1,1,0,,2956.975,4.903,359,0,0.0,360,0,3252.497,MEASURED,decision-framework/phase2-cal/raw/main/I-fix.log
+Calibration,I-fix,fix,yes,yes,1,40,3,3.0,121,0.0,0,1,1,0,,2958.117,4.14,359,0,0.0,360,0,3589.126,MEASURED,decision-framework/phase2-cal/raw/main/I-fix.log
+Calibration,P-base,baseline,no,yes,1,40,0,3.0,121,29.75,34,0,0,0,,,,359,0,0.0,360,0,2178.303,MEASURED,decision-framework/phase2-cal/raw/main/P-base.log
+Calibration,P-base,baseline,no,yes,1,40,1,3.0,121,33.88,38,0,0,0,,,,359,0,0.0,360,0,2033.216,MEASURED,decision-framework/phase2-cal/raw/main/P-base.log
+Calibration,P-base,baseline,no,yes,1,40,2,3.0,121,28.93,32,0,0,0,,,,359,0,0.0,360,0,2188.536,MEASURED,decision-framework/phase2-cal/raw/main/P-base.log
+Calibration,P-base,baseline,no,yes,1,40,3,3.0,121,32.23,37,0,0,0,,,,359,0,0.0,360,0,2087.976,MEASURED,decision-framework/phase2-cal/raw/main/P-base.log
+Calibration,P-fix,fix,no,yes,1,40,0,3.0,121,0.0,0,1,1,0,,2961.559,5.409,359,0,0.0,360,0,3183.019,MEASURED,decision-framework/phase2-cal/raw/main/P-fix.log
+Calibration,P-fix,fix,no,yes,1,40,1,3.0,121,0.0,0,1,1,0,,2955.74,2.649,359,0,0.0,360,0,3411.354,MEASURED,decision-framework/phase2-cal/raw/main/P-fix.log
+Calibration,P-fix,fix,no,yes,1,40,2,3.0,121,0.0,0,1,1,0,,2961.392,3.237,359,0,0.0,360,0,3428.737,MEASURED,decision-framework/phase2-cal/raw/main/P-fix.log
+Calibration,P-fix,fix,no,yes,1,40,3,3.0,121,1.65,0,1,1,0,,2960.8,3.318,359,0,0.0,360,0,3663.987,MEASURED,decision-framework/phase2-cal/raw/main/P-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,0,3.0,151,0.0,0,1,1,0,,2955.205,3.402,599,0,0.0,600,0,4224.0,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,1,8.0,401,0.0,0,1,2,1,931.336,7956.261,2.904,974,135,5.4,975,6,9976.606,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,2,8.0,401,0.75,0,1,2,1,856.942,7961.937,5.473,974,135,5.4,975,3,9852.758,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,3,3.0,151,0.0,0,1,1,0,,2956.917,3.363,599,0,0.0,600,0,3571.5,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,4,3.0,151,0.0,0,1,1,0,,2963.54,4.514,599,0,0.0,600,0,3583.199,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V1-fix,fix,yes,yes,1,50,5,8.0,401,0.0,0,1,2,1,877.276,7962.519,4.767,974,134,5.36,975,5,9887.901,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+Final validation,V2-base,baseline,yes,yes,1,50,0,3.0,151,14.57,19,0,0,0,,,,599,0,0.0,600,0,2586.811,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V2-base,baseline,yes,yes,1,50,1,8.0,401,10.97,41,0,0,0,,,,974,0,0.0,975,0,7197.104,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V2-base,baseline,yes,yes,1,50,2,8.0,401,10.97,41,0,0,0,,,,974,0,0.0,975,0,7201.944,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V2-base,baseline,yes,yes,1,50,3,3.0,151,29.8,43,0,0,0,,,,599,0,0.0,600,0,2165.918,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V2-base,baseline,yes,yes,1,50,4,3.0,151,1.32,0,0,0,0,,,,599,0,0.0,600,0,2986.806,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V2-base,baseline,yes,yes,1,50,5,8.0,401,12.97,49,0,0,0,,,,974,0,0.0,975,0,7040.929,MEASURED,decision-framework/phase2-val/raw/main/V2-base.log
+Final validation,V3-base,baseline,yes,no,1,50,0,8.0,401,12.22,46,0,0,0,,,,974,0,0.0,975,0,7090.379,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log
+Final validation,V3-base,baseline,yes,no,1,50,1,3.0,151,32.45,47,0,0,0,,,,599,0,0.0,600,0,2101.295,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log
+Final validation,V3-base,baseline,yes,no,1,50,2,3.0,151,32.45,47,0,0,0,,,,599,0,0.0,600,0,2088.418,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log
+Final validation,V3-base,baseline,yes,no,1,50,3,8.0,401,11.47,43,0,0,0,,,,974,0,0.0,975,0,7158.77,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log
+Final validation,V3-base,baseline,yes,no,1,50,4,8.0,401,12.72,48,0,0,0,,,,974,0,0.0,975,0,7049.882,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log
+Final validation,V3-base,baseline,yes,no,1,50,5,3.0,151,32.45,47,0,0,0,,,,599,0,0.0,600,0,2093.392,MEASURED,decision-framework/phase2-val/raw/main/V3-base.log

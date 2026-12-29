@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 684" width="960" height="684" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Engineering decision and re-entry framework. Keep the correctness fix; reopen the optimization question only on new evidence">
+<rect x="0.0" y="0.0" width="960.0" height="684.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Engineering decision and re-entry framework</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">Keep the correctness fix; reopen the optimization question only on new evidence</text>
+<line x1="28.0" y1="634.0" x2="932.0" y2="634.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="656.0" font-size="11.5" fill="#5c5c5c">SCHEMATIC (no data).  Five criteria of the closed study, unchanged. The backoff wait and the concurrency-8 blocking are known results.</text>
+<text x="28.0" y="672.0" font-size="11.5" fill="#5c5c5c">Sources: final validation report section 8, closure index section 5, decision framework section 11.2 (E12, E17, E13 in EVIDENCE.md).</text>
+<rect x="28.0" y="78.0" width="440.0" height="92.0" fill="#e9f2fd" rx="6"/>
+<text x="40.0" y="104.0" font-size="12" fill="#191919" font-weight="600">Decision 1: keep the fix</text>
+<text x="40.0" y="120.0" font-size="12" fill="#5c5c5c">Without it a workflow can exist, and be reported as</text>
+<text x="40.0" y="136.0" font-size="12" fill="#5c5c5c">started, while its first task is not dispatched.</text>
+<text x="40.0" y="152.0" font-size="12" fill="#5c5c5c">Fewer request errors do not offset that.</text>
+<rect x="492.0" y="78.0" width="440.0" height="92.0" fill="#e9f2fd" rx="6"/>
+<text x="504.0" y="104.0" font-size="12" fill="#191919" font-weight="600">Decision 2: no optimization now</text>
+<text x="504.0" y="120.0" font-size="12" fill="#5c5c5c">No production evidence of need. No option was tested. Most</text>
+<text x="504.0" y="136.0" font-size="12" fill="#5c5c5c">would turn refusals into waiting; a smaller blocking scope</text>
+<text x="504.0" y="152.0" font-size="12" fill="#5c5c5c">adds proof obligations (not shown to be impossible).</text>
+<line x1="480.0" y1="172.0" x2="480.0" y2="200.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="475.0,195.0 480.0,200.0 485.0,195.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28.0" y="194.0" font-size="13" fill="#191919" font-weight="600">Reopen on new evidence of any of these</text>
+<rect x="28.0" y="206.0" width="174.0" height="100.0" fill="#f4f4f4" rx="6"/>
+<text x="40.0" y="228.0" font-size="12" fill="#191919" font-weight="600">1. Repeated timeouts</text>
+<text x="40.0" y="244.0" font-size="12" fill="#5c5c5c">production: frequent</text>
+<text x="40.0" y="260.0" font-size="12" fill="#5c5c5c">UpdateShard timeouts,</text>
+<text x="40.0" y="276.0" font-size="12" fill="#5c5c5c">same shard, close</text>
+<text x="40.0" y="292.0" font-size="12" fill="#5c5c5c">together</text>
+<rect x="210.5" y="206.0" width="174.0" height="100.0" fill="#f4f4f4" rx="6"/>
+<text x="222.5" y="236.0" font-size="12" fill="#191919" font-weight="600">2. Objective missed</text>
+<text x="222.5" y="252.0" font-size="12" fill="#5c5c5c">refusals or SDK</text>
+<text x="222.5" y="268.0" font-size="12" fill="#5c5c5c">timeouts break a real</text>
+<text x="222.5" y="284.0" font-size="12" fill="#5c5c5c">service objective</text>
+<rect x="393.0" y="206.0" width="174.0" height="100.0" fill="#f4f4f4" rx="6"/>
+<text x="405.0" y="236.0" font-size="12" fill="#191919" font-weight="600">3. Little headroom</text>
+<text x="405.0" y="252.0" font-size="12" fill="#5c5c5c">production service rate</text>
+<text x="405.0" y="268.0" font-size="12" fill="#5c5c5c">after recovery near or</text>
+<text x="405.0" y="284.0" font-size="12" fill="#5c5c5c">below arrivals</text>
+<rect x="575.5" y="206.0" width="174.0" height="100.0" fill="#f4f4f4" rx="6"/>
+<text x="587.5" y="228.0" font-size="12" fill="#191919" font-weight="600">4. Slow reacquire</text>
+<text x="587.5" y="244.0" font-size="12" fill="#5c5c5c">lock is free, yet</text>
+<text x="587.5" y="260.0" font-size="12" fill="#5c5c5c">hundreds of ms or more</text>
+<text x="587.5" y="276.0" font-size="12" fill="#5c5c5c">pass (beyond the known</text>
+<text x="587.5" y="292.0" font-size="12" fill="#5c5c5c">backoff wait)</text>
+<rect x="758.0" y="206.0" width="174.0" height="100.0" fill="#f4f4f4" rx="6"/>
+<text x="770.0" y="236.0" font-size="12" fill="#191919" font-weight="600">5. Other platforms</text>
+<text x="770.0" y="252.0" font-size="12" fill="#5c5c5c">clearly different on</text>
+<text x="770.0" y="268.0" font-size="12" fill="#5c5c5c">MySQL, Cassandra or</text>
+<text x="770.0" y="284.0" font-size="12" fill="#5c5c5c">higher concurrency</text>
+<rect x="28.0" y="322.0" width="904.0" height="56.0" fill="#f4f4f4" rx="6"/>
+<text x="40.0" y="346.0" font-size="12" fill="#191919" font-weight="600">Needed first: observability</text>
+<text x="40.0" y="362.0" font-size="12" fill="#5c5c5c">Existing metrics cannot attribute these signals to this write sequence. Section 12.5 of the report lists what is visible and what is missing.</text>
+<line x1="480.0" y1="380.0" x2="480.0" y2="406.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="475.0,401.0 480.0,406.0 485.0,401.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28.0" y="410.0" width="904.0" height="74.0" fill="#ffffff" rx="6" stroke="#dc3c3d"/>
+<text x="40.0" y="435.0" font-size="12" fill="#191919" font-weight="600">Proof obligation before any optimization</text>
+<text x="40.0" y="451.0" font-size="12" fill="#5c5c5c">Must not reintroduce "committed but not dispatched": uncertain writes stay uncertain, task keys stay tracked, RangeID fencing holds,</text>
+<text x="40.0" y="467.0" font-size="12" fill="#5c5c5c">the reader does not pass unresolved tasks, queue notification and error classification are kept.</text>
+<line x1="480.0" y1="486.0" x2="480.0" y2="510.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="475.0,505.0 480.0,510.0 485.0,505.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28.0" y="514.0" width="904.0" height="106.0" fill="#f4f4f4" rx="6"/>
+<text x="40.0" y="539.0" font-size="12" fill="#191919" font-weight="600">Comparison contract</text>
+<text x="40.0" y="555.0" font-size="12" fill="#5c5c5c">Main control is the current fix, not the baseline. Report errors avoided, and waiting, RPCs, UpdateShard calls and other-shard latency added.</text>
+<text x="40.0" y="571.0" font-size="12" fill="#5c5c5c">Denominator: requests that arrive during the fault; full windows only in addition. Separate failed from unfinished requests.</text>
+<text x="40.0" y="587.0" font-size="12" fill="#5c5c5c">A/A control, and an overhead check for instrumented binaries.</text>
+<text x="40.0" y="603.0" font-size="12" fill="#5c5c5c">Write the target deployment, smallest useful improvement and abandon rule beforehand.</text>
+</svg>

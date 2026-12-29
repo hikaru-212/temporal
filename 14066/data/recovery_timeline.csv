@@ -1,0 +1,15 @@
+ms_after_request,event,detail,process,event_index,evidence_class,source
+0.0,request sent,the workflow start that is made uncertain,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+16.525,attempt 1 starts,CreateWorkflowExecution,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+28.924,attempt 1 returns in doubt,Unavailable,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+29.57,COMMIT held by the proxy,the old transaction keeps its row locks,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+76.204,attempt 2 fails definitely,ResourceExhausted (injected),V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+76.22,shard enters Acquiring,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+76.326,UpdateShard 1 starts,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+5078.658,UpdateShard 1 ends,canceled by the 5 s timeout,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+5484.397,first raw refusal,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+5929.72,last raw refusal,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+6009.994,UpdateShard 2 starts,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+8029.577,lock released,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+8032.4,UpdateShard 2 ends,new RangeID,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log
+8032.481,shard Acquired,,V1-fix,1,MEASURED,decision-framework/phase2-val/raw/main/V1-fix.log

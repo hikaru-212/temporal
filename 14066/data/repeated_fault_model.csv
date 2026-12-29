@@ -1,0 +1,49 @@
+hold_s,utilization,service_rate_per_s,critical_gap_s,note,evidence_class,source
+0.066,25%,79.5,0.02,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,25%,75.5,0.02,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,25%,70.9,0.03,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,50%,79.5,0.07,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,50%,75.5,0.07,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,50%,70.9,0.08,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,75%,79.5,0.2,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,75%,75.5,0.25,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,75%,70.9,0.35,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,90%,79.5,0.59,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,90%,75.5,1.2,,ANALYTICAL,decision-framework/output/repeated.md
+0.066,90%,70.9,,never drains in the model,ANALYTICAL,decision-framework/output/repeated.md
+3.0,25%,79.5,1.0,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,25%,75.5,1.07,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,25%,70.9,1.17,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,50%,79.5,3.0,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,50%,75.5,3.34,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,50%,70.9,3.83,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,75%,79.5,9.0,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,75%,75.5,11.27,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,75%,70.9,15.86,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,90%,79.5,27.0,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,90%,75.5,54.34,,ANALYTICAL,decision-framework/output/repeated.md
+3.0,90%,70.9,,never drains in the model,ANALYTICAL,decision-framework/output/repeated.md
+5.4,25%,79.5,1.09,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,25%,75.5,1.17,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,25%,70.9,1.28,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,50%,79.5,3.27,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,50%,75.5,3.64,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,50%,70.9,4.18,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,75%,79.5,9.82,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,75%,75.5,12.3,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,75%,70.9,17.32,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,90%,79.5,29.47,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,90%,75.5,59.32,,ANALYTICAL,decision-framework/output/repeated.md
+5.4,90%,70.9,,never drains in the model,ANALYTICAL,decision-framework/output/repeated.md
+8.0,25%,79.5,1.76,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,25%,75.5,1.88,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,25%,70.9,2.05,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,50%,79.5,5.27,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,50%,75.5,5.87,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,50%,70.9,6.73,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,75%,79.5,15.83,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,75%,75.5,19.81,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,75%,70.9,27.9,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,90%,79.5,47.47,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,90%,75.5,95.55,,ANALYTICAL,decision-framework/output/repeated.md
+8.0,90%,70.9,,never drains in the model,ANALYTICAL,decision-framework/output/repeated.md

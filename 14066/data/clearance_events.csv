@@ -1,0 +1,35 @@
+campaign,process,version,instrumented,valid_for_verdict,arrivals_per_s,hold_s,event,backlog_at_recovery,service_rate_per_s,clearance_s,raw_equivalent_s,evidence_class,source
+Calibration,I-base,baseline,yes,yes,40,3,0,86,74.308,2.532,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-base,baseline,yes,yes,40,3,1,80,72.349,2.599,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-base,baseline,yes,yes,40,3,2,85,73.287,2.624,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-base,baseline,yes,yes,40,3,3,85,72.201,2.599,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-base,baseline,no,yes,40,3,0,85,74.899,2.401,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-base,baseline,no,yes,40,3,1,80,74.856,2.277,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-base,baseline,no,yes,40,3,2,86,72.684,2.608,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-base,baseline,no,yes,40,3,3,82,75.374,2.349,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-fix,fix,yes,yes,40,3,0,121,74.804,3.421,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-fix,fix,yes,yes,40,3,1,121,74.567,3.374,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-fix,fix,yes,yes,40,3,2,121,70.646,3.961,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,I-fix,fix,yes,yes,40,3,3,121,70.258,4.019,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-fix,fix,no,yes,40,3,0,121,75.525,3.384,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-fix,fix,no,yes,40,3,1,121,73.357,3.478,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-fix,fix,no,yes,40,3,2,121,75.797,3.35,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Calibration,P-fix,fix,no,yes,40,3,3,121,75.645,3.525,0,MEASURED,decision-framework/phase2-cal/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,3,0,151,75.049,5.932,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,8,1,266,74.663,10.429,5.4,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,8,2,266,74.774,10.567,5.4,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,3,3,151,73.154,6.33,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,3,4,151,73.295,6.353,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V1-fix,fix,yes,yes,50,8,5,267,72.617,11.351,5.36,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,3,0,129,75.302,4.994,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,8,1,357,77.648,13.078,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,8,2,357,74.723,14.572,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,3,3,106,74.397,4.331,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,3,4,149,74.885,5.89,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V2-base,baseline,yes,yes,50,8,5,349,75.533,13.652,0.0,MEASURED,decision-framework/phase2-val/raw/main/report.json
+Final validation,V3-base,baseline,yes,no,50,8,0,352,77.36,12.972,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt
+Final validation,V3-base,baseline,yes,no,50,3,1,102,71.49,4.913,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt
+Final validation,V3-base,baseline,yes,no,50,3,2,102,73.39,4.456,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt
+Final validation,V3-base,baseline,yes,no,50,8,3,355,75.42,14.335,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt
+Final validation,V3-base,baseline,yes,no,50,8,4,350,74.8,14.171,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt
+Final validation,V3-base,baseline,yes,no,50,3,5,102,76.17,3.989,0.0,MEASURED,decision-framework/phase2-val/posthoc.txt

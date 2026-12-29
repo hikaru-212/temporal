@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 566" width="960" height="566" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" role="img" aria-label="Correctness failure and repaired invariant. One task-carrying write: attempt 1 may have committed, attempt 2 definitely did not">
+<rect x="0.0" y="0.0" width="960.0" height="566.0" fill="#ffffff"/>
+<text x="28.0" y="32.0" font-size="18" fill="#191919" font-weight="600">Correctness failure and repaired invariant</text>
+<text x="28.0" y="53.0" font-size="13" fill="#5c5c5c">One task-carrying write: attempt 1 may have committed, attempt 2 definitely did not</text>
+<line x1="28.0" y1="516.0" x2="932.0" y2="516.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="28.0" y="538.0" font-size="11.5" fill="#5c5c5c">SCHEMATIC (no data).  Mechanism SOURCE-CONFIRMED at the two studied commits; "the reader never reads the range again" is INFERRED.</text>
+<text x="28.0" y="554.0" font-size="11.5" fill="#5c5c5c">"Not dispatched" always means: not dispatched within the observation window. Permanent loss is UNVERIFIED.  Claims: C01-C06 in EVIDENCE.md.</text>
+<rect x="28.0" y="80.0" width="280.0" height="62.0" fill="#f4f4f4" rx="6"/>
+<text x="40.0" y="99.0" font-size="12" fill="#191919" font-weight="600">Attempt 1: result unknown</text>
+<text x="40.0" y="115.0" font-size="12" fill="#5c5c5c">connection lost during COMMIT;</text>
+<text x="40.0" y="131.0" font-size="12" fill="#5c5c5c">the write may still commit</text>
+<rect x="340.0" y="80.0" width="280.0" height="62.0" fill="#f4f4f4" rx="6"/>
+<text x="352.0" y="99.0" font-size="12" fill="#191919" font-weight="600">Attempt 2: definite failure</text>
+<text x="352.0" y="115.0" font-size="12" fill="#5c5c5c">for example rate limited, or a</text>
+<text x="352.0" y="131.0" font-size="12" fill="#5c5c5c">condition failure</text>
+<rect x="652.0" y="80.0" width="280.0" height="62.0" fill="#f4f4f4" rx="6"/>
+<text x="664.0" y="99.0" font-size="12" fill="#191919" font-weight="600">Truth after both attempts</text>
+<text x="664.0" y="115.0" font-size="12" fill="#5c5c5c">the write of attempt 1 is still</text>
+<text x="664.0" y="131.0" font-size="12" fill="#5c5c5c">possible, so its task may exist</text>
+<line x1="308.0" y1="111.0" x2="338.0" y2="111.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="333.0,106.0 338.0,111.0 333.0,116.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="620.0" y1="111.0" x2="650.0" y2="111.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="645.0,106.0 650.0,111.0 645.0,116.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28.0" y="208.0" width="4.0" height="76.0" fill="#f47230"/>
+<text x="28.0" y="196.0" font-size="14" fill="#191919" font-weight="600">Baseline</text>
+<rect x="44.0" y="208.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="56.0" y="234.0" font-size="12" fill="#191919" font-weight="600">Shard is told</text>
+<text x="56.0" y="250.0" font-size="12" fill="#5c5c5c">only the last error:</text>
+<text x="56.0" y="266.0" font-size="12" fill="#5c5c5c">"did not commit"</text>
+<rect x="268.0" y="208.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="280.0" y="234.0" font-size="12" fill="#191919" font-weight="600">Pending task key</text>
+<text x="280.0" y="250.0" font-size="12" fill="#5c5c5c">deleted; the shard keeps</text>
+<text x="280.0" y="266.0" font-size="12" fill="#5c5c5c">its RangeID</text>
+<line x1="248.0" y1="246.0" x2="266.0" y2="246.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="261.0,241.0 266.0,246.0 261.0,251.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="492.0" y="208.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="504.0" y="234.0" font-size="12" fill="#191919" font-weight="600">Queue reader</text>
+<text x="504.0" y="250.0" font-size="12" fill="#5c5c5c">may move past the key</text>
+<text x="504.0" y="266.0" font-size="12" fill="#5c5c5c">while the task is unknown</text>
+<line x1="472.0" y1="246.0" x2="490.0" y2="246.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="485.0,241.0 490.0,246.0 485.0,251.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="716.0" y="208.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="728.0" y="234.0" font-size="12" fill="#191919" font-weight="600">If attempt 1 commits</text>
+<text x="728.0" y="250.0" font-size="12" fill="#5c5c5c">workflow exists, first task</text>
+<text x="728.0" y="266.0" font-size="12" fill="#5c5c5c">is not dispatched</text>
+<line x1="696.0" y1="246.0" x2="714.0" y2="246.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="709.0,241.0 714.0,246.0 709.0,251.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28.0" y="346.0" width="4.0" height="76.0" fill="#257de0"/>
+<text x="28.0" y="334.0" font-size="14" fill="#191919" font-weight="600">Fix</text>
+<rect x="44.0" y="346.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="56.0" y="372.0" font-size="12" fill="#191919" font-weight="600">Shard is told</text>
+<text x="56.0" y="388.0" font-size="12" fill="#5c5c5c">"possibly committed", and</text>
+<text x="56.0" y="404.0" font-size="12" fill="#5c5c5c">the last error for the caller</text>
+<rect x="268.0" y="346.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="280.0" y="372.0" font-size="12" fill="#191919" font-weight="600">Pending task key</text>
+<text x="280.0" y="388.0" font-size="12" fill="#5c5c5c">kept until the shard holds</text>
+<text x="280.0" y="404.0" font-size="12" fill="#5c5c5c">a new RangeID</text>
+<line x1="248.0" y1="384.0" x2="266.0" y2="384.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="261.0,379.0 266.0,384.0 261.0,389.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="492.0" y="346.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="504.0" y="372.0" font-size="12" fill="#191919" font-weight="600">Queue reader</text>
+<text x="504.0" y="388.0" font-size="12" fill="#5c5c5c">cannot pass the</text>
+<text x="504.0" y="404.0" font-size="12" fill="#5c5c5c">unresolved key</text>
+<line x1="472.0" y1="384.0" x2="490.0" y2="384.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="485.0,379.0 490.0,384.0 485.0,389.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="716.0" y="346.0" width="204.0" height="76.0" fill="#f4f4f4" rx="6"/>
+<text x="728.0" y="372.0" font-size="12" fill="#191919" font-weight="600">If attempt 1 commits</text>
+<text x="728.0" y="388.0" font-size="12" fill="#5c5c5c">the reader finds the task</text>
+<text x="728.0" y="404.0" font-size="12" fill="#5c5c5c">and dispatches it</text>
+<line x1="696.0" y1="384.0" x2="714.0" y2="384.0" stroke="#5c5c5c" stroke-width="1.5"/>
+<polyline points="709.0,379.0 714.0,384.0 709.0,389.0" fill="none" stroke="#5c5c5c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28.0" y="446.0" width="904.0" height="52.0" fill="#ffffff" rx="6" stroke="#9a9a9a"/>
+<text x="44.0" y="468.0" font-size="13" fill="#191919" font-weight="600">Invariant</text>
+<text x="124.0" y="468.0" font-size="12.5" fill="#191919">The task key of a possibly committed write stays pending until the shard has obtained a new RangeID.</text>
+<text x="124.0" y="487.0" font-size="12.5" fill="#191919">The queue reader must not pass an unresolved key. Price: the shard stops serving while it reacquires.</text>
+</svg>

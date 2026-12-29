@@ -1,0 +1,4 @@
+version,scenarios,failed,evidence_class,source
+baseline,148,77,MEASURED,stage11c/logs/matrix-head.log
+candidate A (rejected),148,32,MEASURED,stage11c/logs/matrix-A.log
+fix,148,0,MEASURED,stage11c/logs/matrix-B.log

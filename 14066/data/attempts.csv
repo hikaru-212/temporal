@@ -1,0 +1,13 @@
+case,client,version,logical_requests,rpcs,rpcs_per_logical,store_attempts,store_attempts_per_logical,evidence_class,source
+F2_hold_3s,raw,baseline,240,240,1.0,240,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_3s,raw,fix,240,240,1.0,240,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_3s,sdk,baseline,240,240,1.0,240,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_3s,sdk,fix,240,240,1.0,240,1.0,MEASURED,decision-framework/output/recompute.md
+F2_release_in_backoff,raw,baseline,432,432,1.0,432,1.0,MEASURED,decision-framework/output/recompute.md
+F2_release_in_backoff,raw,fix,432,432,1.0,1,0.0,MEASURED,decision-framework/output/recompute.md
+F2_release_in_backoff,sdk,baseline,432,432,1.0,432,1.0,MEASURED,decision-framework/output/recompute.md
+F2_release_in_backoff,sdk,fix,432,864,2.0,432,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_8s,raw,baseline,640,640,1.0,640,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_8s,raw,fix,640,640,1.0,205,0.32,MEASURED,decision-framework/output/recompute.md
+F2_hold_8s,sdk,baseline,640,640,1.0,640,1.0,MEASURED,decision-framework/output/recompute.md
+F2_hold_8s,sdk,fix,640,1078,1.68,640,1.0,MEASURED,decision-framework/output/recompute.md
