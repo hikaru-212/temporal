@@ -8,7 +8,7 @@ toolchain, or test binary.
 | Review | Invariants | Evidence |
 | --- | --- | --- |
 | [PR #12772](12772/) | Pagination byte reservations survive merge and context cleanup until explicit owner release, and remain reserved during persistence before handler cleanup. | Two corrected BASE RED / HEAD GREEN comparisons, plus earlier focused HEAD normal and race-detector runs. |
-| [Issue #14066 / PR #14067](14066/) | A task write that may have committed stays tracked until its shard has a new RangeID, even if a retry of the write definitely fails. | Study of the defect, the fix and its cost, by the author of the issue and the PR. With lock-hold faults on PostgreSQL, 179 of 180 committed workflows were not dispatched in the observed window before the fix, and 0 of 180 with it. Closed with limitations: no production performance claims, and the recovery-time predictions are INCONCLUSIVE. Reports (English, 繁體中文), datasets, figures and checking scripts; raw logs are not included. |
+| [Issue #14066 / PR #14067](14066/) | A task write that may have committed stays tracked until its shard has a new RangeID, even if a retry of the write definitely fails. | Study of the defect, the fix and its cost, by the author of the issue and the PR. With lock-hold faults on PostgreSQL, 179 of 180 committed workflows were not dispatched in the observed window before the fix, and 0 of 180 with it. Closed with limitations: no production performance claims, and the recovery-time predictions are INCONCLUSIVE. Reports (English, 繁體中文), datasets, figures and checking scripts. A [maintainer evidence package](14066/maintainer-evidence/) adds selected original logs, an offline check, and a reproducer for selected representative experiments; the complete experiment archive remains private. |
 
 The package follows the case-oriented organization of
 [Ray review-evidence](https://github.com/hikaru-212/ray/tree/review-evidence),
@@ -20,6 +20,7 @@ Verify the evidence files from this repository root:
 ```bash
 grep -v '  README.md$' 12772/SHA256SUMS | sha256sum -c
 (cd 14066 && sha256sum -c SHA256SUMS)
+(cd 14066/maintainer-evidence && python3 -I -B verify.py)
 ```
 
 `12772/SHA256SUMS` also records this index as it was in commit `8dca88f`. The index has changed since, so the

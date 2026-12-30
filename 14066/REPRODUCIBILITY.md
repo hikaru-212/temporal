@@ -9,7 +9,13 @@
 | Datasets from the original evidence | The private archive | `python3 -I scripts/extract.py EVIDENCE_ROOT` |
 | Existence and checksums of the original evidence | The private archive | `python3 -I scripts/verify_report.py EVIDENCE_ROOT` |
 | Layout check of the figures, with PNG previews | A DejaVu Sans font file | `python3 -I scripts/preview.py FONT.ttf OUTPUT_DIR` |
-| The experiments | Harness, binaries and raw logs in the archive; PostgreSQL 13.5 and Cassandra 5.0.9 | Not part of this package |
+| Key results from selected original logs | The [maintainer evidence package](maintainer-evidence/) | `cd maintainer-evidence && python3 -I -B verify.py` |
+| Selected representative experiments | The same package and Go; for the database experiments also Docker | See its [README](maintainer-evidence/README.md) |
+| All other experiments | Harness, binaries and raw logs in the private archive; PostgreSQL 13.5 and Cassandra 5.0.9 | Not public |
+
+Selected representative experiments are now reproducible through the maintainer evidence package. So far they were rerun
+only on the host of the study. The complete historical experiment archive remains private. Not all Edition 2 experiments
+can be reproduced from the public package.
 
 Run the commands in the root of the package. `figures.py` and `extract.py` overwrite their outputs with identical
 bytes; `sha256sum -c SHA256SUMS` confirms this.

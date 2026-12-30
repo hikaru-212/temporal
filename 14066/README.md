@@ -11,6 +11,13 @@ its fix ([PR #14067](https://github.com/temporalio/temporal/pull/14067)), and wh
 
 **Read:** [Report](REPORT.md) · [繁體中文報告](REPORT.zh-TW.md) · [Evidence ledger](EVIDENCE.md)
 
+**Short on time:** the [maintainer evidence package](maintainer-evidence/) has the key results on one page, and checks them
+offline against selected original logs:
+
+```bash
+cd maintainer-evidence && python3 -I -B verify.py
+```
+
 ## Results
 
 | Question | Result |
@@ -39,8 +46,10 @@ that would reopen the question, and what must be observable first.
 - **All six independent predictions of the recovery model are INCONCLUSIVE.** The model is not validated.
 - The instrumentation check at concurrency 8 is a **FAIL**.
 - MySQL and multi-node Cassandra were not tested.
-- The raw evidence is a private archive. Readers can check the numbers against the datasets here, but cannot repeat the
-  experiments from this package.
+- Selected representative experiments are now reproducible through the
+  [maintainer evidence package](maintainer-evidence/). So far they were rerun only on the host of the study.
+- The complete historical experiment archive remains private. Not all Edition 2 experiments can be reproduced from the
+  public package.
 
 ## Contents
 
@@ -52,6 +61,7 @@ that would reopen the question, and what must be observable first.
 | [REVISIONS.md](REVISIONS.md), [ADJUDICATION.md](ADJUDICATION.md) | Review by a separate AI agent, and its outcome |
 | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | What can be reproduced, and how |
 | [data/](data/), [figures/](figures/), [scripts/](scripts/) | 17 datasets, 10 figures, and the scripts that build and check them |
+| [maintainer-evidence/](maintainer-evidence/) | One-page summary, offline check, selected original logs, and a reproducer. It has its own checksums and license notes |
 | [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0), [LICENSE-MIT](LICENSE-MIT) | License texts; see [Licenses](README.md#licensing) |
 
 Check the package with Python 3, without further dependencies:
@@ -67,6 +77,9 @@ private archive ([REPRODUCIBILITY.md](REPRODUCIBILITY.md)).
 
 - **Research:** completed, closed with limitations on 2026-12-23.
 - **Report:** edition 2, prepared for publication on 2026-12-29. [REVISIONS.md](REVISIONS.md) lists all changes.
+- **Maintainer evidence package:** added on 2026-12-30. The data, conclusions and evidence classes of edition 2 are
+  unchanged. Where its report and ledger say that the experiments and raw logs are not in the package, they describe
+  edition 2 without this addition.
 
 <a id="disclosure"></a>
 

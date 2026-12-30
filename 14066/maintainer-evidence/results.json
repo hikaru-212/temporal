@@ -1,0 +1,1609 @@
+{
+ "study": "H8: a persistence retry hides an uncertain write (temporalio/temporal issue 14066, PR 14067)",
+ "package": "maintainer evidence, 2026-12-30",
+ "commits": {
+  "baseline": "498fe258b86612f1001b8aebc0567997ab634265",
+  "fix": "08149f44e7f652ec3b47761f057b6e7f4cf0258e",
+  "candidate_a": "the fix commit with reproducer/patches/candidate-a.patch"
+ },
+ "notes": "Every `observed` value is recomputed by verify.py from evidence.tar.gz. `sources` names the original files in the private archive and their SHA-256; evidence/PROVENANCE.json maps them to the published files.",
+ "archives": {
+  "evidence.tar.gz": {
+   "sha256": "d8e8529d5b7f6f5095e3aaf90793feeee3a2101c5b90790bf25e0d4d099d35ce",
+   "bytes": 2406765
+  },
+  "reproducer.tar.gz": {
+   "sha256": "267b37ed5fb65e2416be44b2d0ea3fbcc1eacd28b9232d4a02b38597161ef4d0",
+   "bytes": 82318
+  }
+ },
+ "results": [
+  {
+   "id": "COR-1",
+   "title": "Regression scenarios",
+   "summary": "148 regression scenarios: 77 fail in the baseline, 32 with candidate A, 0 with the fix",
+   "edition_2_claims": [
+    "C07"
+   ],
+   "commit": "baseline, candidate A, fix",
+   "configuration": "go test, -tags test_dep, Go 1.27.4, linux/arm64; regression tests of the PR; no external database",
+   "unit": "failed scenarios",
+   "denominator": "148 leaf scenarios (parent tests are not counted)",
+   "observation_window": "end of each test",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "limits": "Candidate A is a rejected alternative: it also treats a failed condition of the retry as proof that the first attempt did not commit.",
+   "observed": {
+    "baseline": {
+     "scenarios": 148,
+     "failed": 77
+    },
+    "candidate-a": {
+     "scenarios": 148,
+     "failed": 32
+    },
+    "fix": {
+     "scenarios": 148,
+     "failed": 0
+    }
+   },
+   "sources": [
+    {
+     "path": "stage11c/logs/matrix-A.log",
+     "sha256": "fdd18bebe67eb28de2a6faf5e78841273056d8d49f05edcd13be55247dc78cce"
+    },
+    {
+     "path": "stage11c/logs/matrix-B.log",
+     "sha256": "119854dec4f5d532ebaed8fc616dddf4add91f75dd75ef7fe8d3a4fd40684a26"
+    },
+    {
+     "path": "stage11c/logs/matrix-head.log",
+     "sha256": "441968910e93da3687999f4149d14095d0810f2a5929d3312510c5aab90e22bb"
+    }
+   ]
+  },
+  {
+   "id": "COR-2",
+   "title": "Error returned by the retry client",
+   "summary": "80 of these scenarios test the error that the caller gets and its uncertainty: 45 fail in the baseline, 20 with candidate A, 0 with the fix",
+   "edition_2_claims": [
+    "C03",
+    "C07"
+   ],
+   "commit": "baseline, candidate A, fix",
+   "configuration": "go test, -tags test_dep, Go 1.27.4, linux/arm64; regression tests of the PR",
+   "unit": "failed scenarios",
+   "denominator": "80 leaf scenarios of TestExecutionRetryableClientTaskWriteError",
+   "observation_window": "end of each test",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "scenarios": 80,
+     "failed": 45
+    },
+    "candidate-a": {
+     "scenarios": 80,
+     "failed": 20
+    },
+    "fix": {
+     "scenarios": 80,
+     "failed": 0
+    }
+   },
+   "sources": [
+    {
+     "path": "stage11c/logs/matrix-A.log",
+     "sha256": "fdd18bebe67eb28de2a6faf5e78841273056d8d49f05edcd13be55247dc78cce"
+    },
+    {
+     "path": "stage11c/logs/matrix-B.log",
+     "sha256": "119854dec4f5d532ebaed8fc616dddf4add91f75dd75ef7fe8d3a4fd40684a26"
+    },
+    {
+     "path": "stage11c/logs/matrix-head.log",
+     "sha256": "441968910e93da3687999f4149d14095d0810f2a5929d3312510c5aab90e22bb"
+    }
+   ]
+  },
+  {
+   "id": "COR-3",
+   "title": "Mutations of the fix",
+   "summary": "14 of 14 single mutations of the fix make a regression test fail",
+   "edition_2_claims": [
+    "C07"
+   ],
+   "commit": "fix with one mutation; test files of the revision before the fix commit",
+   "configuration": "go test, -tags test_dep, Go 1.27.4, linux/arm64; regression tests of the PR",
+   "unit": "mutations caught",
+   "denominator": "14 mutations",
+   "observation_window": "end of the tests",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "mutations": 14,
+    "caught": 14
+   },
+   "sources": [
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-AddTasks.log",
+     "sha256": "8a04a9916701bb7e7d5d84a398859d4d351076f39b9bef3a19a0e8bf33cf65b7"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-conflictResolveWorkflowExecution.log",
+     "sha256": "a19e1beb7d5a44aaafacd369f680aff3f24b1532f9bdb9d731cd3aef654c3eec"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-createWorkflowExecution.log",
+     "sha256": "4b3c668a60ae6a325b64fd071640e898127c0e3136f158280e712f8036d58cf1"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-delete.log",
+     "sha256": "82ced176c2116b17f97c47ae41da1be13e8af170ad6c4545ea13cd8eeb2cc578"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-setWorkflowExecution.log",
+     "sha256": "42bd5b4bb4d4f8748f0a207c91ce8f9e60625adc22af8766ec5b703232ce262b"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-unwrap-updateWorkflowExecution.log",
+     "sha256": "fe1288f4107584328adcf52675c2175a38a61d8c2c66516101f59b162b01a15b"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/no-wrap-in-client.log",
+     "sha256": "76a5e62fc9d9abb130f0d9fd7958bfe0ef76a662c094ae631b4cdea09c502ca9"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/policy-ignore-missing-doubt.log",
+     "sha256": "3ab86dd08cbba55874fbc05259856a356a1c2c8a44aa1a9a31123b0eb44681d6"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/policy-no-ownership-exception.log",
+     "sha256": "36f0f3dd2cb851caee13e73fa4878efd59c6a4fb26b6a2480446300cf5b118aa"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/policy-trust-condition-failures.log",
+     "sha256": "26cbd5f7744787836c2afce0c608d3ec5c9e7293c385e9e73802b65a520f9c7b"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/uncertainty-from-unwrapped-conflictResolveWorkflowExecution.log",
+     "sha256": "60aabc6b6c9e65d6a0c2a8a923fb26b56e3fc84c150b5cc8a7588c83afb200c4"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/uncertainty-from-unwrapped-createWorkflowExecution.log",
+     "sha256": "f69a08a4dbe788487e3a57d644802d52a1bd9ba4260a38973e3de7eb8f0ee3b5"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/uncertainty-from-unwrapped-setWorkflowExecution.log",
+     "sha256": "dfd1b3c178a46d81f8851e7f3abe3794280f3c215d10334a37fa8932324c2e66"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/mutants/uncertainty-from-unwrapped-updateWorkflowExecution.log",
+     "sha256": "21824387215a67b02d74dbf9b5c955f76f2f8aca07c3125fc0f7ffc949544c99"
+    },
+    {
+     "path": "stage11c/logs/mutants.summary",
+     "sha256": "f41bead19f0e6166e6fc37d083aa62fbaf24956fa8494a61159277f2ddc28993"
+    }
+   ]
+  },
+  {
+   "id": "COR-4",
+   "title": "Counterexample on PostgreSQL",
+   "summary": "PostgreSQL, real transactions: cases with an existing run whose first task was not dispatched: 2 in the baseline, 0 with candidate A, 0 with the fix",
+   "edition_2_claims": [
+    "C08"
+   ],
+   "commit": "baseline, candidate A, fix",
+   "configuration": "PostgreSQL 13.5; a proxy cuts the connection at COMMIT and holds or delivers the COMMIT",
+   "unit": "test cases",
+   "denominator": "5 cases per version; 2 more cases for the fix",
+   "observation_window": "15 s after the commit for the two failures",
+   "validity": "valid; one run per version",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryReachesStore",
+      "TestStage10ContinueAsNew/CommitNeverDelivered_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommittedReplyLost_RetryReachesStore"
+     ],
+     "failed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit"
+     ]
+    },
+    "candidate-a": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommitDelayed_RetryReachesStore",
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit",
+      "TestStage10ContinueAsNew/CommitNeverDelivered_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommittedReplyLost_RetryReachesStore"
+     ],
+     "failed": []
+    },
+    "fix": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommitDelayed_RetryReachesStore",
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit",
+      "TestStage10ContinueAsNew/CommitNeverDelivered_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommittedReplyLost_RetryReachesStore",
+      "TestStage10StartReplyLost/SignalWithStart",
+      "TestStage10StartReplyLost/StartWorkflow"
+     ],
+     "failed": []
+    }
+   },
+   "sources": [
+    {
+     "path": "scratchpad/stage10-evidence/final-pg-B.log",
+     "sha256": "ddabb229199ddd2692e43c1699c5519bf1c12c81878df4828b21a8064b0e8ddd"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/pg-A.log",
+     "sha256": "998ff9e8b7055e0a69f7551fd01141ff00804a0d33efbe81e70e07f683ba88f1"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/pg-head.log",
+     "sha256": "369778be241fe38c9c7883922e33ca5a533588d1a90a2a6b2cfe47bc373c8128"
+    }
+   ]
+  },
+  {
+   "id": "COR-5",
+   "title": "Counterexample to candidate A on Cassandra",
+   "summary": "Cassandra, real writes, the same: 2 in the baseline, 1 with candidate A (its counterexample), 0 with the fix",
+   "edition_2_claims": [
+    "C08"
+   ],
+   "commit": "baseline, candidate A, fix",
+   "configuration": "Cassandra 5.0.9, one node; Elasticsearch 7.10.1; the same proxy for the CQL protocol",
+   "unit": "test cases",
+   "denominator": "3 cases; 3 more for the fix",
+   "observation_window": "15 or 25 s after the write for the failures",
+   "validity": "valid; one run per version",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited"
+     ],
+     "failed": [
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit",
+      "TestStage10DelayedCreateAfterConditionFailure"
+     ]
+    },
+    "candidate-a": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit"
+     ],
+     "failed": [
+      "TestStage10DelayedCreateAfterConditionFailure"
+     ]
+    },
+    "fix": {
+     "passed": [
+      "TestStage10ContinueAsNew/CommitDelayed_RetryRateLimited",
+      "TestStage10ContinueAsNew/CommitDelayed_WritesRateLimitedUntilCommit",
+      "TestStage10ContinueAsNew/CommittedReplyLost_RetryReachesStore",
+      "TestStage10DelayedCreateAfterConditionFailure",
+      "TestStage10StartReplyLost/SignalWithStart",
+      "TestStage10StartReplyLost/StartWorkflow"
+     ],
+     "failed": []
+    }
+   },
+   "sources": [
+    {
+     "path": "scratchpad/stage10-evidence/cass-A.log",
+     "sha256": "50ed0d34ce6c7dd33fb4860d4a4bb1c2920bf5885aeb49f168d08c1736bfcb58"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/cass-head.log",
+     "sha256": "90872bab29f7c9a1323a83230c4677daacc33b5d01d33fc92ad9306d66aed6f0"
+    },
+    {
+     "path": "scratchpad/stage10-evidence/final-cass-B.log",
+     "sha256": "e7f36f1cc61cc76740ff1cfebddd1bd8f22b731b4fd60ad9d28afe12892a0518"
+    }
+   ]
+  },
+  {
+   "id": "COR-6",
+   "title": "Dispatch after a held lock",
+   "summary": "Lock held while the retry fails: first task not dispatched in the observed window for 179 of 180 committed workflows in the baseline, 0 of 180 committed workflows with the fix (windows of 10 to 212 s)",
+   "edition_2_claims": [
+    "C06",
+    "C09"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "PostgreSQL 13.5; holds of 1 to 8 s; six campaigns with 1 or 8 concurrent writes per shard",
+   "unit": "workflows",
+   "denominator": "committed workflows whose write was made uncertain, valid processes only",
+   "observation_window": "10 to 212 s after the lock release",
+   "validity": "valid; pooled after the fact over campaigns with different windows; the invalid process V3-base (6 of 6) is excluded",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "limits": "The window is finite. A task may be dispatched later, for example after the shard is loaded again. This is not a measurement of permanent loss. Outside Step A the archive has the outcome rows, not the complete logs.",
+   "observed": {
+    "pooled": {
+     "baseline": {
+      "committed": 180,
+      "not_dispatched": 179
+     },
+     "fix": {
+      "committed": 180,
+      "not_dispatched": 0
+     }
+    },
+    "campaigns": {
+     "Step A": {
+      "baseline": {
+       "committed": 90,
+       "not_dispatched": 90
+      },
+      "fix": {
+       "committed": 90,
+       "not_dispatched": 0
+      }
+     },
+     "Step B": {
+      "baseline": {
+       "committed": 24,
+       "not_dispatched": 24
+      },
+      "fix": {
+       "committed": 24,
+       "not_dispatched": 0
+      }
+     },
+     "Phase 1": {
+      "baseline": {
+       "committed": 36,
+       "not_dispatched": 36
+      },
+      "fix": {
+       "committed": 36,
+       "not_dispatched": 0
+      }
+     },
+     "P/I": {
+      "baseline": {
+       "committed": 16,
+       "not_dispatched": 16
+      },
+      "fix": {
+       "committed": 16,
+       "not_dispatched": 0
+      }
+     },
+     "Calibration": {
+      "baseline": {
+       "committed": 8,
+       "not_dispatched": 8
+      },
+      "fix": {
+       "committed": 8,
+       "not_dispatched": 0
+      }
+     },
+     "Final validation": {
+      "fix": {
+       "committed": 6,
+       "not_dispatched": 0
+      },
+      "baseline": {
+       "committed": 6,
+       "not_dispatched": 5
+      }
+     }
+    },
+    "excluded_invalid_process": {
+     "Final validation": {
+      "baseline": {
+       "committed": 6,
+       "not_dispatched": 6
+      }
+     }
+    },
+    "window_s": {
+     "baseline": [
+      10,
+      212
+     ],
+     "fix": [
+      10,
+      212
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase1/raw/io1-base-0.log",
+     "sha256": "49e386d4bb71ddd238d4303a5ec5ba967a9f581a8ef4a5f1173764e8fc10139c"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io1-fix-0.log",
+     "sha256": "256a7f0144988913f36f618e84ec365ebe862ee12ab21e25ec0c9a50d438ec55"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-base-0.log",
+     "sha256": "46d32887b9ff1a502f5877bf6c72501f99ea7b4b17bd03309a3c4ac4f5dec811"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-base-1.log",
+     "sha256": "f9be2e048e694cfc6c5a35b83e222999200b57c54065d2c76180666a069d3d41"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-0.log",
+     "sha256": "935a01a39af7a00fccc38e68de594fcef4136a0f53f4b1ef32ab991e471bc7c9"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-1.log",
+     "sha256": "0726b43745c4dc56c035036ffb40798895c3f7fb70634cfd94f635adb7a7af68"
+    },
+    {
+     "path": "decision-framework/phase2-cal/raw/main/I-base.log",
+     "sha256": "57667fa057db3df96d84c65480ce483478ca5b5ec85fea24ba2bdd2ec1344697"
+    },
+    {
+     "path": "decision-framework/phase2-cal/raw/main/I-fix.log",
+     "sha256": "d68f0af711caf466053815a95ff6aaf462864f087d342b6bf4bdbbc3243363bf"
+    },
+    {
+     "path": "decision-framework/phase2-cal/raw/main/P-base.log",
+     "sha256": "592b7ee9bc0fcfb83e74c36943be8c14c7c5a1b3cf3e3e64c1bfe018a2476fbc"
+    },
+    {
+     "path": "decision-framework/phase2-cal/raw/main/P-fix.log",
+     "sha256": "ac2164ee1bae1caf90e8435fe52795a98fbd3e2034ee3096823ded5c7e0890f3"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/I-base-0.log",
+     "sha256": "1070bcf406f7b692d028c071fbd1270244f81de87d9b4d0ebc0ce294e5989192"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/I-base-1.log",
+     "sha256": "086d9e9380139bc9494ad3fb37a04dcbbda5a5256a8472ff4297f4b4cf47f634"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/I-fix-0.log",
+     "sha256": "634b6fbd2bb72f3838fbf2bb25c1288eb382207e97e386f12f0e096fb6c66609"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/I-fix-1.log",
+     "sha256": "70e3195097306abbac71b4a3b5fbe3cb3dec60e37add0560860e3cfb50a8ec09"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/P-base-0.log",
+     "sha256": "c33ae1e27fe5e7a469126552fe0215a429fd72c8cbe7cf5820eaaf088960be68"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/P-base-1.log",
+     "sha256": "8c24de5c1f39a3da2923a4ce5fac5a61dde63b7cf202f337c9672dcadf4d5cc0"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/P-fix-0.log",
+     "sha256": "a3c88acd539fe64b11862ac788aed08b021612bd033cd20633338d81285d9803"
+    },
+    {
+     "path": "decision-framework/phase2-pi/raw/main/P-fix-1.log",
+     "sha256": "91ac61e377034c65dc4b6e6a283595915537d1c93d9ca4eaa23e0032fbd09cde"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/V1-fix.log",
+     "sha256": "fbbcfc428d17b94e1acb533b34e11e2d16fa9356e04fc932acbb31e5e97fd8ba"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/V2-base.log",
+     "sha256": "c5bfe53de42d4911dd25458fefd5201db23e2f8e00f155778e825465ffe98b0a"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/V3-base.log",
+     "sha256": "9c53cafda4ee03217844062283bf61bf1b75cb7ded48eff73741809eebdb43d4"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-base-0.log",
+     "sha256": "20ee155691bb4a345f53e6e93e4c24a0245fba6313ece96711f042e15184ae2b"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-base-1.log",
+     "sha256": "e109aad58f2efd2b1ad6b9b7e5e31ebf8bda5413a1c08956801a9c6a1128c3fd"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-base-2.log",
+     "sha256": "af865258fbf9dfb35ff655f7865bc784793bfef41eaf28137f2fb0ef3a2bd7fb"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-base-3.log",
+     "sha256": "ec2e5e825f8808766a785bbc673e33b90d018ac4a944374be3f6a204b98e2327"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-fix-0.log",
+     "sha256": "0bf33cc877233554d8c6de928734bbf84999bef358d93110c5391ff61ea950af"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-fix-1.log",
+     "sha256": "d3541b55ef78aab51996c30a00ab2a7cfef96d8f6a08523d1b592f9e45d318c5"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-fix-2.log",
+     "sha256": "a42b0e792b02f75a5db315ff3cf84b62fcbb07a27eef33174fb417fe980551ba"
+    },
+    {
+     "path": "performance-review/level3/results-b/formal2/fault-fix-3.log",
+     "sha256": "2b253bc1c068640c03c4520596e40d1ed6c5cb6bcc65b5a01c1827fd037ef4d3"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-0.log",
+     "sha256": "a57e828bd6ea8021aad2f17f91c088867fa6954d0ba055a1e54e23ba94fcf4e5"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-1.log",
+     "sha256": "3402d40468780b50c71506143aac2f28006cab4f8723be35238084a794983f17"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-2.log",
+     "sha256": "804de763eb71350175c335408d0f23f55222cb14205b8c5507480120358e0b43"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-3.log",
+     "sha256": "9430e48537bc53999e833fc648b566105a40e1058ae593e5256bcb68e3af498b"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-4.log",
+     "sha256": "019be877551a2c04e9934aad07f023ead34fecf9db535687cd497e892be11411"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-5.log",
+     "sha256": "d19b8122b49a605fafac4ffa58b404395cac8dd9068fe519f2dec4657464f5c6"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-6.log",
+     "sha256": "7b2fcd8058a86520fce595499d8bdfb9e6c6235a4711eb3a32dfc5a352c1b4e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-7.log",
+     "sha256": "4899e35452f21d4b94e4de1135889e5125ef9119f479c2ca0b6d9fd4445bd67f"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-8.log",
+     "sha256": "417cfe260bacb60148fc316cb6267ee4347c40e426f205ccbd33bea187681cf3"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-9.log",
+     "sha256": "99406121e5e4d9d2904e9b0bde6b4e4e63fb1df4d1c287f64244dd86502a5430"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-0.log",
+     "sha256": "07fada815debc6895caf44f7b8c914a9eb9450cdde67723f9bc801fc6144e055"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-1.log",
+     "sha256": "eacbad4f3db0d6de47e5ee0dea4e42572e9205908608252ffba540c4522d96f4"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-2.log",
+     "sha256": "ec17d862c81c6ccb6a0fef10ea2a02d3e9679b910e325f0e1c1ad33741daba44"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-3.log",
+     "sha256": "b4bfb6236e7b26ff567946833b534645078a3b4f927eb3726960550cc8af34ce"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-4.log",
+     "sha256": "c89cd48f14e9e4926153c3d26da239366faa40578062be4738a64ca2c6729f94"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-5.log",
+     "sha256": "44cb10d009adc5b6ff702f1e3966b8d34e24409d1a2cbd081b19494cdea98244"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-6.log",
+     "sha256": "658b20a276559b25989327a3820129b3639f923290ae88fbf6acc6eb6f28eb5a"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-7.log",
+     "sha256": "0c90724459b75bb26455859fca2f38ac15be03cd23af2347881f93def6aa4603"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-8.log",
+     "sha256": "0a3291bc3cc96b43119328be015a0e1bc731d81de0503b0705f72d471d1b66e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-9.log",
+     "sha256": "4617eb6b0addcc3becef0bbd061450a1fc3b575e5e083ce3ad2d1246ba0ff3ed"
+    }
+   ]
+  },
+  {
+   "id": "COR-7",
+   "title": "Dispatch without a held lock",
+   "summary": "First attempt already committed or aborted when the retry fails: 60 of 60 workflows dispatched in the baseline, 60 of 60 with the fix",
+   "edition_2_claims": [
+    "C12"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "PostgreSQL 13.5 in a container (2 CPUs, 1 GB), test server on 4 other CPUs, 1 history shard, 1 concurrent write per shard, 10 processes per version in alternating order",
+   "unit": "workflows",
+   "denominator": "60 workflows per version",
+   "observation_window": "10 s",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "workflows": 60,
+     "dispatched": 60
+    },
+    "fix": {
+     "workflows": 60,
+     "dispatched": 60
+    }
+   },
+   "sources": [
+    {
+     "path": "performance-review/level3/results/formal/base-0.log",
+     "sha256": "a57e828bd6ea8021aad2f17f91c088867fa6954d0ba055a1e54e23ba94fcf4e5"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-1.log",
+     "sha256": "3402d40468780b50c71506143aac2f28006cab4f8723be35238084a794983f17"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-2.log",
+     "sha256": "804de763eb71350175c335408d0f23f55222cb14205b8c5507480120358e0b43"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-3.log",
+     "sha256": "9430e48537bc53999e833fc648b566105a40e1058ae593e5256bcb68e3af498b"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-4.log",
+     "sha256": "019be877551a2c04e9934aad07f023ead34fecf9db535687cd497e892be11411"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-5.log",
+     "sha256": "d19b8122b49a605fafac4ffa58b404395cac8dd9068fe519f2dec4657464f5c6"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-6.log",
+     "sha256": "7b2fcd8058a86520fce595499d8bdfb9e6c6235a4711eb3a32dfc5a352c1b4e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-7.log",
+     "sha256": "4899e35452f21d4b94e4de1135889e5125ef9119f479c2ca0b6d9fd4445bd67f"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-8.log",
+     "sha256": "417cfe260bacb60148fc316cb6267ee4347c40e426f205ccbd33bea187681cf3"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-9.log",
+     "sha256": "99406121e5e4d9d2904e9b0bde6b4e4e63fb1df4d1c287f64244dd86502a5430"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-0.log",
+     "sha256": "07fada815debc6895caf44f7b8c914a9eb9450cdde67723f9bc801fc6144e055"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-1.log",
+     "sha256": "eacbad4f3db0d6de47e5ee0dea4e42572e9205908608252ffba540c4522d96f4"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-2.log",
+     "sha256": "ec17d862c81c6ccb6a0fef10ea2a02d3e9679b910e325f0e1c1ad33741daba44"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-3.log",
+     "sha256": "b4bfb6236e7b26ff567946833b534645078a3b4f927eb3726960550cc8af34ce"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-4.log",
+     "sha256": "c89cd48f14e9e4926153c3d26da239366faa40578062be4738a64ca2c6729f94"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-5.log",
+     "sha256": "44cb10d009adc5b6ff702f1e3966b8d34e24409d1a2cbd081b19494cdea98244"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-6.log",
+     "sha256": "658b20a276559b25989327a3820129b3639f923290ae88fbf6acc6eb6f28eb5a"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-7.log",
+     "sha256": "0c90724459b75bb26455859fca2f38ac15be03cd23af2347881f93def6aa4603"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-8.log",
+     "sha256": "0a3291bc3cc96b43119328be015a0e1bc731d81de0503b0705f72d471d1b66e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-9.log",
+     "sha256": "4617eb6b0addcc3becef0bbd061450a1fc3b575e5e083ce3ad2d1246ba0ff3ed"
+    }
+   ]
+  },
+  {
+   "id": "HEA-1",
+   "title": "Cost per successful write, microbenchmark",
+   "summary": "Retry client, successful write, fix minus baseline: +2.37 ns (69.6 to 71.7 ns) and +1.90 ns (70.0 to 71.9 ns); allocations per write in both versions: 0",
+   "edition_2_claims": [
+    "C13"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "go test -bench, 300 ms per benchmark, 20 alternating pairs, no store",
+   "unit": "ns per operation",
+   "denominator": "20 pairs of processes",
+   "observation_window": "not applicable",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "limits": "A microbenchmark of one function. It says nothing about production performance.",
+   "observed": {
+    "H8RetryClient/AddHistoryTasks/Success": {
+     "pairs": 20,
+     "baseline_ns": 69.6,
+     "fix_ns": 71.7,
+     "difference": 2.37,
+     "ci95": [
+      1.82,
+      2.65
+     ],
+     "allocations": [
+      0
+     ]
+    },
+    "H8RetryClient/UpdateWorkflowExecution/Success": {
+     "pairs": 20,
+     "baseline_ns": 70.0,
+     "fix_ns": 71.9,
+     "difference": 1.9,
+     "ci95": [
+      1.53,
+      2.1
+     ],
+     "allocations": [
+      0
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "performance-review/results/formal/level1.txt",
+     "sha256": "b7d3b2e076656312c7d42b734c420ff86f6face0de55efc0f1c327e855bdb990"
+    }
+   ]
+  },
+  {
+   "id": "HEA-2",
+   "title": "Healthy PostgreSQL",
+   "summary": "PostgreSQL without faults, baseline and fix: p50 17.2 and 17.0 ms (difference -0.2, A/A control -0.8), p99 20.0 and 19.7 ms (difference +0.1, A/A control -0.7), throughput 79.5 and 79.9 requests/s (difference +0.5, A/A control +0.4)",
+   "edition_2_claims": [
+    "C15"
+   ],
+   "commit": "baseline and fix; A/A control: the fix twice",
+   "configuration": "PostgreSQL 13.5 in a container (2 CPUs, 1 GB), test server on 4 other CPUs, 1 history shard, 1 concurrent write per shard, 10 processes per version in alternating order",
+   "unit": "ms; requests/s",
+   "denominator": "10 pairs of processes, 10 s at 20 requests/s, then a closed loop",
+   "observation_window": "not applicable",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "limits": "The difference in throughput (+0.5/s, 95% interval 0.0 to 0.8) is slightly larger than in the A/A control (+0.4/s, -0.2 to 0.8). One host at moderate load.",
+   "observed": {
+    "p50_ms": {
+     "pairs": 10,
+     "baseline": 17.2,
+     "fix": 17.0,
+     "fix_minus_baseline": {
+      "difference": -0.2,
+      "ci95": [
+       -0.9,
+       0.1
+      ]
+     },
+     "aa_control": {
+      "difference": -0.8,
+      "ci95": [
+       -1.1,
+       0.6
+      ]
+     }
+    },
+    "p99_ms": {
+     "pairs": 10,
+     "baseline": 20.0,
+     "fix": 19.7,
+     "fix_minus_baseline": {
+      "difference": 0.1,
+      "ci95": [
+       -0.4,
+       0.6
+      ]
+     },
+     "aa_control": {
+      "difference": -0.7,
+      "ci95": [
+       -1.5,
+       0.2
+      ]
+     }
+    },
+    "throughput_per_s": {
+     "pairs": 10,
+     "baseline": 79.5,
+     "fix": 79.9,
+     "fix_minus_baseline": {
+      "difference": 0.5,
+      "ci95": [
+       0.0,
+       0.8
+      ]
+     },
+     "aa_control": {
+      "difference": 0.4,
+      "ci95": [
+       -0.2,
+       0.8
+      ]
+     }
+    }
+   },
+   "sources": [
+    {
+     "path": "performance-review/level3/results/formal/aa-0.log",
+     "sha256": "44776567c63613a0b2643c64435d6418f78ddd7d723f31f85ab70a9e251c6ae1"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-1.log",
+     "sha256": "c48c890ee62feec02ddae3d5c0bcd20d546c050c9eb826600a4d8925f5720775"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-2.log",
+     "sha256": "413c7539f71b1bcbb812b28456fd8feec9cb3ec3f3baafb15bc4c0ff06286818"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-3.log",
+     "sha256": "e4b0c62a23d890b941e0c9d998cd1a6542c473c1ea5d8b4514a969c398b7de3b"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-4.log",
+     "sha256": "8aa9e53717eb784d1ddb8a27ddb3aa56ee64e9b7fe98db0ab35f5baea0bcd86d"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-5.log",
+     "sha256": "5c8c03fbac92e103153dac0a5de1d31be4b2e71fd4f1f0512ed458e131078838"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-6.log",
+     "sha256": "d4cafc4c843c73401ee430c44fd72dabbb333cbe198349ebbaa815f18941a6d2"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-7.log",
+     "sha256": "dc5eded91af5775681035661f1a449813964f37731d4dd2f7bafea8da3a1faff"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-8.log",
+     "sha256": "c8b32e1102a9a814d6286dd840804b03c10c2e67e5efb3bea4f261a8fbfa5699"
+    },
+    {
+     "path": "performance-review/level3/results/formal/aa-9.log",
+     "sha256": "f8e9b029f563d5ce513237a305d6ea2e18a7560ae76213dc4d32657de39c5160"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-0.log",
+     "sha256": "a57e828bd6ea8021aad2f17f91c088867fa6954d0ba055a1e54e23ba94fcf4e5"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-1.log",
+     "sha256": "3402d40468780b50c71506143aac2f28006cab4f8723be35238084a794983f17"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-2.log",
+     "sha256": "804de763eb71350175c335408d0f23f55222cb14205b8c5507480120358e0b43"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-3.log",
+     "sha256": "9430e48537bc53999e833fc648b566105a40e1058ae593e5256bcb68e3af498b"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-4.log",
+     "sha256": "019be877551a2c04e9934aad07f023ead34fecf9db535687cd497e892be11411"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-5.log",
+     "sha256": "d19b8122b49a605fafac4ffa58b404395cac8dd9068fe519f2dec4657464f5c6"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-6.log",
+     "sha256": "7b2fcd8058a86520fce595499d8bdfb9e6c6235a4711eb3a32dfc5a352c1b4e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-7.log",
+     "sha256": "4899e35452f21d4b94e4de1135889e5125ef9119f479c2ca0b6d9fd4445bd67f"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-8.log",
+     "sha256": "417cfe260bacb60148fc316cb6267ee4347c40e426f205ccbd33bea187681cf3"
+    },
+    {
+     "path": "performance-review/level3/results/formal/base-9.log",
+     "sha256": "99406121e5e4d9d2904e9b0bde6b4e4e63fb1df4d1c287f64244dd86502a5430"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-0.log",
+     "sha256": "07fada815debc6895caf44f7b8c914a9eb9450cdde67723f9bc801fc6144e055"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-1.log",
+     "sha256": "eacbad4f3db0d6de47e5ee0dea4e42572e9205908608252ffba540c4522d96f4"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-2.log",
+     "sha256": "ec17d862c81c6ccb6a0fef10ea2a02d3e9679b910e325f0e1c1ad33741daba44"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-3.log",
+     "sha256": "b4bfb6236e7b26ff567946833b534645078a3b4f927eb3726960550cc8af34ce"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-4.log",
+     "sha256": "c89cd48f14e9e4926153c3d26da239366faa40578062be4738a64ca2c6729f94"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-5.log",
+     "sha256": "44cb10d009adc5b6ff702f1e3966b8d34e24409d1a2cbd081b19494cdea98244"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-6.log",
+     "sha256": "658b20a276559b25989327a3820129b3639f923290ae88fbf6acc6eb6f28eb5a"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-7.log",
+     "sha256": "0c90724459b75bb26455859fca2f38ac15be03cd23af2347881f93def6aa4603"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-8.log",
+     "sha256": "0a3291bc3cc96b43119328be015a0e1bc731d81de0503b0705f72d471d1b66e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-9.log",
+     "sha256": "4617eb6b0addcc3becef0bbd061450a1fc3b575e5e083ce3ad2d1246ba0ff3ed"
+    }
+   ]
+  },
+  {
+   "id": "AVA-1",
+   "title": "Blocking scope, 8 s hold",
+   "summary": "The fix blocks more. Other requests to the shard during an 8 s hold that succeeded within 500 ms: 1273 of 1280 in the baseline, 63 of 1280 with the fix",
+   "edition_2_claims": [
+    "C28"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "PostgreSQL 13.5; 2 shards; 8 concurrent writes per shard (history.shardIOConcurrency=8); 20 requests/s per shard, raw gRPC and Go SDK alternating; 8 s hold; 2 processes per version",
+   "unit": "requests",
+   "denominator": "requests to the faulted shard that arrived between the faulted request and the lock release; the faulted request is not included",
+   "observation_window": "hold of 8 s; every request was followed to its end",
+   "validity": "valid with one recorded gate violation (LIM-3)",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "events": 8,
+     "arrivals": 1280,
+     "succeeded_within_500ms": 1273,
+     "per_event_pct": [
+      95.6,
+      100.0
+     ],
+     "committed_during_hold": 1265,
+     "finally_failed": 0,
+     "other_shard": {
+      "requests": 1649,
+      "failed": 0
+     }
+    },
+    "fix": {
+     "events": 8,
+     "arrivals": 1280,
+     "succeeded_within_500ms": 63,
+     "per_event_pct": [
+      4.4,
+      5.6
+     ],
+     "committed_during_hold": 8,
+     "finally_failed": 431,
+     "other_shard": {
+      "requests": 1650,
+      "failed": 0
+     }
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase1/raw/io8-base-0.log",
+     "sha256": "46d32887b9ff1a502f5877bf6c72501f99ea7b4b17bd03309a3c4ac4f5dec811"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-base-1.log",
+     "sha256": "f9be2e048e694cfc6c5a35b83e222999200b57c54065d2c76180666a069d3d41"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-0.log",
+     "sha256": "935a01a39af7a00fccc38e68de594fcef4136a0f53f4b1ef32ab991e471bc7c9"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-1.log",
+     "sha256": "0726b43745c4dc56c035036ffb40798895c3f7fb70634cfd94f635adb7a7af68"
+    }
+   ]
+  },
+  {
+   "id": "AVA-2",
+   "title": "Client-visible failures, 8 s hold at 50 requests/s",
+   "summary": "Requests that arrived during an 8 s hold at 50/s and finally failed: fix: 404 of 600 raw, 14 of 603 SDK; baseline: 0 of 600 raw, 0 of 603 SDK",
+   "edition_2_claims": [
+    "C18",
+    "C71"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "PostgreSQL 13.5; 2 shards; 1 concurrent write per shard; 50 requests/s to the faulted shard; 8 s hold; instrumented server",
+   "unit": "requests",
+   "denominator": "hold: requests that arrived between the faulted request and the lock release (3 events). full window: all requests to the shard in 41 s per event (3,075 per client type)",
+   "observation_window": "41 s per event; every request was followed to its end",
+   "validity": "valid; only one valid process per version, so no variation between processes is known",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "limits": "The faulted request is separate (AVA-3). The baseline reported success for workflows that were not dispatched, so its zero is not a better result.",
+   "observed": {
+    "baseline": {
+     "events": 3,
+     "full_window_s": 41.0,
+     "raw": {
+      "hold_arrivals": 600,
+      "hold_arrivals_failed": 0,
+      "succeeded_before_release": 70,
+      "unfinished_at_release": 530,
+      "unfinished_then_succeeded": 530,
+      "full_window_arrivals": 3075,
+      "full_window_failed": 0,
+      "codes": []
+     },
+     "sdk": {
+      "hold_arrivals": 603,
+      "hold_arrivals_failed": 0,
+      "succeeded_before_release": 70,
+      "unfinished_at_release": 533,
+      "unfinished_then_succeeded": 533,
+      "full_window_arrivals": 3075,
+      "full_window_failed": 0,
+      "codes": []
+     }
+    },
+    "fix": {
+     "events": 3,
+     "full_window_s": 41.0,
+     "raw": {
+      "hold_arrivals": 600,
+      "hold_arrivals_failed": 404,
+      "succeeded_before_release": 0,
+      "unfinished_at_release": 196,
+      "unfinished_then_succeeded": 196,
+      "full_window_arrivals": 3075,
+      "full_window_failed": 404,
+      "codes": [
+       "Unavailable"
+      ]
+     },
+     "sdk": {
+      "hold_arrivals": 603,
+      "hold_arrivals_failed": 14,
+      "succeeded_before_release": 0,
+      "unfinished_at_release": 603,
+      "unfinished_then_succeeded": 589,
+      "full_window_arrivals": 3075,
+      "full_window_failed": 14,
+      "codes": [
+       "DeadlineExceeded"
+      ]
+     }
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase2-val/raw/main/V1-fix.log",
+     "sha256": "fbbcfc428d17b94e1acb533b34e11e2d16fa9356e04fc932acbb31e5e97fd8ba"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/V2-base.log",
+     "sha256": "c5bfe53de42d4911dd25458fefd5201db23e2f8e00f155778e825465ffe98b0a"
+    }
+   ]
+  },
+  {
+   "id": "AVA-3",
+   "title": "The faulted request itself",
+   "summary": "The faulted requests themselves: fix: 3 requests, first RPC refused 3, finally failed 1, workflow committed 3, dispatched 3; baseline: 3 requests, first RPC refused 0, finally failed 0, workflow committed 3, dispatched 0",
+   "edition_2_claims": [
+    "C72"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "as AVA-2; an SDK client",
+   "unit": "requests",
+   "denominator": "3 requests per version",
+   "observation_window": "42 to 212 s after the lock release for the dispatch",
+   "validity": "valid; one process per version",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "baseline": {
+     "requests": 3,
+     "first_rpc_refused": 0,
+     "finally_failed": 0,
+     "committed": 3,
+     "dispatched": 0
+    },
+    "fix": {
+     "requests": 3,
+     "first_rpc_refused": 3,
+     "finally_failed": 1,
+     "committed": 3,
+     "dispatched": 3
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase2-val/raw/main/V1-fix.log",
+     "sha256": "fbbcfc428d17b94e1acb533b34e11e2d16fa9356e04fc932acbb31e5e97fd8ba"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/V2-base.log",
+     "sha256": "c5bfe53de42d4911dd25458fefd5201db23e2f8e00f155778e825465ffe98b0a"
+    }
+   ]
+  },
+  {
+   "id": "REC-1",
+   "title": "Representative recovery",
+   "summary": "One 8 s event with the fix, ms after the request: Acquiring 76, UpdateShard timeout 5079, next UpdateShard 6010, lock released 8030, Acquired 8032",
+   "edition_2_claims": [
+    "C24",
+    "C26"
+   ],
+   "commit": "fix",
+   "configuration": "as AVA-2; process V1-fix, event 1",
+   "unit": "ms after the faulted request",
+   "denominator": "one event",
+   "observation_window": "one recovery",
+   "validity": "valid; one example, not a distribution",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": [
+    {
+     "ms": 0.0,
+     "event": "request sent"
+    },
+    {
+     "ms": 16.5,
+     "event": "write attempt 1 starts"
+    },
+    {
+     "ms": 28.9,
+     "event": "attempt 1 ends uncertain: connection lost at COMMIT"
+    },
+    {
+     "ms": 76.2,
+     "event": "attempt 2 fails definitely: rate limit (injected)"
+    },
+    {
+     "ms": 76.2,
+     "event": "shard enters Acquiring"
+    },
+    {
+     "ms": 76.3,
+     "event": "UpdateShard 1 starts"
+    },
+    {
+     "ms": 5078.7,
+     "event": "UpdateShard 1 ends: timeout while waiting for the row lock"
+    },
+    {
+     "ms": 5484.4,
+     "event": "first other raw request refused"
+    },
+    {
+     "ms": 5929.7,
+     "event": "last other raw request refused"
+    },
+    {
+     "ms": 6010.0,
+     "event": "UpdateShard 2 starts after the backoff"
+    },
+    {
+     "ms": 8029.6,
+     "event": "old transaction commits, lock released"
+    },
+    {
+     "ms": 8032.4,
+     "event": "UpdateShard 2 succeeds: new RangeID"
+    },
+    {
+     "ms": 8032.5,
+     "event": "shard Acquired, writes are accepted again"
+    }
+   ],
+   "sources": [
+    {
+     "path": "decision-framework/phase2-val/raw/main/V1-fix.log",
+     "sha256": "fbbcfc428d17b94e1acb533b34e11e2d16fa9356e04fc932acbb31e5e97fd8ba"
+    }
+   ]
+  },
+  {
+   "id": "REC-2",
+   "title": "Where the recovery time goes",
+   "summary": "30 events with an 8 s hold, medians: first UpdateShard 5002 ms (timeout), backoff 884 ms, Acquired 3.6 ms after the lock release; the PostgreSQL log confirms the second lock wait in 30 of 30",
+   "edition_2_claims": [
+    "C23",
+    "C25",
+    "C26"
+   ],
+   "commit": "fix",
+   "configuration": "PostgreSQL 13.5 in a container (2 CPUs, 1 GB), test server on 4 other CPUs, 1 history shard, 1 concurrent write per shard, 10 processes per version in alternating order",
+   "unit": "ms: median of the process medians, then their range",
+   "denominator": "30 events in 10 processes",
+   "observation_window": "one recovery per event",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "events": 30,
+    "second_wait_confirmed_by_postgresql_log": 30,
+    "updateshard_1_ms": [
+     5002.2,
+     5001.9,
+     5003.2
+    ],
+    "backoff_ms": [
+     884.4,
+     827.0,
+     945.3
+    ],
+    "release_to_acquired_ms": [
+     3.6,
+     3.1,
+     4.2
+    ],
+    "acquiring_total_ms": [
+     7958.8,
+     7954.3,
+     7962.0
+    ]
+   },
+   "sources": [
+    {
+     "path": "performance-review/level3/results/formal/fix-0.log",
+     "sha256": "07fada815debc6895caf44f7b8c914a9eb9450cdde67723f9bc801fc6144e055"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-1.log",
+     "sha256": "eacbad4f3db0d6de47e5ee0dea4e42572e9205908608252ffba540c4522d96f4"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-2.log",
+     "sha256": "ec17d862c81c6ccb6a0fef10ea2a02d3e9679b910e325f0e1c1ad33741daba44"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-3.log",
+     "sha256": "b4bfb6236e7b26ff567946833b534645078a3b4f927eb3726960550cc8af34ce"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-4.log",
+     "sha256": "c89cd48f14e9e4926153c3d26da239366faa40578062be4738a64ca2c6729f94"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-5.log",
+     "sha256": "44cb10d009adc5b6ff702f1e3966b8d34e24409d1a2cbd081b19494cdea98244"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-6.log",
+     "sha256": "658b20a276559b25989327a3820129b3639f923290ae88fbf6acc6eb6f28eb5a"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-7.log",
+     "sha256": "0c90724459b75bb26455859fca2f38ac15be03cd23af2347881f93def6aa4603"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-8.log",
+     "sha256": "0a3291bc3cc96b43119328be015a0e1bc731d81de0503b0705f72d471d1b66e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-9.log",
+     "sha256": "4617eb6b0addcc3becef0bbd061450a1fc3b575e5e083ce3ad2d1246ba0ff3ed"
+    },
+    {
+     "path": "performance-review/level3/results/formal/postgres.log",
+     "sha256": "228d83752e92b25f3c39404dbe7b3b4c285ab8ea7c241ec9bbb3c6f264e936bd"
+    }
+   ]
+  },
+  {
+   "id": "REC-3",
+   "title": "Recovery without a lock conflict",
+   "summary": "The same recovery without a held lock: 3.3 ms and 3.8 ms. The seconds are lock waiting and backoff",
+   "edition_2_claims": [
+    "C25"
+   ],
+   "commit": "fix",
+   "configuration": "PostgreSQL 13.5 in a container (2 CPUs, 1 GB), test server on 4 other CPUs, 1 history shard, 1 concurrent write per shard, 10 processes per version in alternating order",
+   "unit": "ms: median of the process medians, then their range",
+   "denominator": "30 events per case in 10 processes",
+   "observation_window": "one recovery per event",
+   "validity": "valid",
+   "study_status": "VALID",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "F1_reply_lost": {
+     "processes": 10,
+     "acquiring_total_ms": [
+      3.3,
+      3.1,
+      3.5
+     ]
+    },
+    "F2_abort": {
+     "processes": 10,
+     "acquiring_total_ms": [
+      3.8,
+      3.4,
+      4.4
+     ]
+    }
+   },
+   "sources": [
+    {
+     "path": "performance-review/level3/results/formal/fix-0.log",
+     "sha256": "07fada815debc6895caf44f7b8c914a9eb9450cdde67723f9bc801fc6144e055"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-1.log",
+     "sha256": "eacbad4f3db0d6de47e5ee0dea4e42572e9205908608252ffba540c4522d96f4"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-2.log",
+     "sha256": "ec17d862c81c6ccb6a0fef10ea2a02d3e9679b910e325f0e1c1ad33741daba44"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-3.log",
+     "sha256": "b4bfb6236e7b26ff567946833b534645078a3b4f927eb3726960550cc8af34ce"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-4.log",
+     "sha256": "c89cd48f14e9e4926153c3d26da239366faa40578062be4738a64ca2c6729f94"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-5.log",
+     "sha256": "44cb10d009adc5b6ff702f1e3966b8d34e24409d1a2cbd081b19494cdea98244"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-6.log",
+     "sha256": "658b20a276559b25989327a3820129b3639f923290ae88fbf6acc6eb6f28eb5a"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-7.log",
+     "sha256": "0c90724459b75bb26455859fca2f38ac15be03cd23af2347881f93def6aa4603"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-8.log",
+     "sha256": "0a3291bc3cc96b43119328be015a0e1bc731d81de0503b0705f72d471d1b66e8"
+    },
+    {
+     "path": "performance-review/level3/results/formal/fix-9.log",
+     "sha256": "4617eb6b0addcc3becef0bbd061450a1fc3b575e5e083ce3ad2d1246ba0ff3ed"
+    }
+   ]
+  },
+  {
+   "id": "LIM-1",
+   "title": "Predictions of the recovery model",
+   "summary": "All six locked predictions: INCONCLUSIVE. The recovery model is not validated",
+   "edition_2_claims": [],
+   "commit": "baseline and fix",
+   "configuration": "final validation, stopped after 3 of 4 planned processes",
+   "unit": "verdicts",
+   "denominator": "6 predictions",
+   "observation_window": "not applicable",
+   "validity": "not enough valid events",
+   "study_status": "INCONCLUSIVE",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "clearance 3 s fix": "INCONCLUSIVE",
+    "clearance 3 s base": "INCONCLUSIVE",
+    "clearance 8 s fix": "INCONCLUSIVE",
+    "raw equivalent 8 s fix": "INCONCLUSIVE",
+    "clearance 8 s base": "INCONCLUSIVE",
+    "raw equivalent 8 s base": "INCONCLUSIVE"
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase2-val/raw/main/report.txt",
+     "sha256": "73af2dfc7e72130c84ad3ed46c2ae61064514242c085876bd7dd3bfa609c74e5"
+    }
+   ]
+  },
+  {
+   "id": "LIM-2",
+   "title": "Process V3-base",
+   "summary": "Process V3-base broke the validity rule for its healthy period and is in no result above except as excluded; V4-fix was not run",
+   "edition_2_claims": [],
+   "commit": "baseline",
+   "configuration": "final validation",
+   "unit": "process",
+   "denominator": "4 planned processes",
+   "observation_window": "not applicable",
+   "validity": "INVALID",
+   "study_status": "FAIL",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "process": "V3-base",
+    "validity": "INVALID",
+    "not_run": [
+     "V4-fix"
+    ]
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase2-val/raw/main/V3-base.judge",
+     "sha256": "ae270622b296efd2f2f7e4c2ccbfae419bda756e12891553617b00f7f2c2729e"
+    },
+    {
+     "path": "decision-framework/phase2-val/raw/main/report.txt",
+     "sha256": "73af2dfc7e72130c84ad3ed46c2ae61064514242c085876bd7dd3bfa609c74e5"
+    }
+   ]
+  },
+  {
+   "id": "LIM-3",
+   "title": "Validation gate of AVA-1",
+   "summary": "1 gate violation in io8-base-1: 782 ms before the first UpdateShard, limit 200 ms. AVA-1 includes this process",
+   "edition_2_claims": [],
+   "commit": "baseline and fix",
+   "configuration": "as AVA-1",
+   "unit": "violations",
+   "denominator": "4 processes, 48 events of all hold types",
+   "observation_window": "not applicable",
+   "validity": "recorded violation",
+   "study_status": "FAIL",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "io8-base-0": {
+     "violations": 0,
+     "detail": ""
+    },
+    "io8-base-1": {
+     "violations": 1,
+     "detail": "base rep1 event F2_hold_8s#1 gate3: shard 1: 782 ms before the first UpdateShard"
+    },
+    "io8-fix-0": {
+     "violations": 0,
+     "detail": ""
+    },
+    "io8-fix-1": {
+     "violations": 0,
+     "detail": ""
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase1/raw/io8-base-0.gates",
+     "sha256": "23d6b62b33e1a286c26148cb61b3f812851dbb4b9f1d78418d9cdf1480e33d24"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-base-1.gates",
+     "sha256": "e51545652757fe966250081b9866723a68c9e0be756bd50411b6ae16b991c5db"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-0.gates",
+     "sha256": "920856fd00e3934bc32b401b0899a1ae0beb3bdf85781eecfb0b34df10e95a78"
+    },
+    {
+     "path": "decision-framework/phase1/raw/io8-fix-1.gates",
+     "sha256": "920856fd00e3934bc32b401b0899a1ae0beb3bdf85781eecfb0b34df10e95a78"
+    }
+   ]
+  },
+  {
+   "id": "LIM-4",
+   "title": "Overhead of the instrumentation",
+   "summary": "The overhead check of the instrumentation at 8 concurrent writes failed (healthy p50, baseline). AVA-2 used this instrumentation at 1 concurrent write",
+   "edition_2_claims": [],
+   "commit": "baseline and fix",
+   "configuration": "2 pairs with and without instrumentation, 8 concurrent writes per shard",
+   "unit": "verdicts",
+   "denominator": "2 pairs per version",
+   "observation_window": "not applicable",
+   "validity": "recorded FAIL",
+   "study_status": "FAIL",
+   "evidence_class": "MEASURED",
+   "observed": {
+    "verdict": "FAIL",
+    "paired": {
+     "p50": {
+      "pooled": "INCONCLUSIVE",
+      "base": "FAIL",
+      "fix": "PASS",
+      "differential": "PASS"
+     },
+     "p95": {
+      "pooled": "PASS",
+      "base": "PASS",
+      "fix": "PASS",
+      "differential": "PASS"
+     },
+     "cpu": {
+      "pooled": "PASS",
+      "base": "PASS",
+      "fix": "PASS",
+      "differential": "PASS"
+     }
+    }
+   },
+   "sources": [
+    {
+     "path": "decision-framework/phase2-pi/raw/main/judge.json",
+     "sha256": "35f72a473b312c59948c466e2361ecb168adcd95b5da4c671854acb5590884c8"
+    }
+   ]
+  },
+  {
+   "id": "ARC-1",
+   "title": "Results of other campaigns",
+   "summary": "Holds of 3 and 5.4 s, 20 and 40 requests/s, 1 s deadlines, latency of the other shard, clearance times: only in the report and the private archive",
+   "edition_2_claims": [
+    "C14",
+    "C16",
+    "C17",
+    "C19",
+    "C27",
+    "C29",
+    "C30",
+    "C70"
+   ],
+   "commit": "baseline and fix",
+   "configuration": "see the Edition 2 report",
+   "unit": null,
+   "denominator": null,
+   "observation_window": null,
+   "validity": "not in this package",
+   "study_status": "UNAVAILABLE",
+   "evidence_class": "see the Edition 2 evidence ledger",
+   "observed": null,
+   "sources": []
+  },
+  {
+   "id": "ARC-2",
+   "title": "Behavior in production",
+   "summary": "Production performance, fault frequency, MySQL and multi-node Cassandra were not measured by the study",
+   "edition_2_claims": [],
+   "commit": "baseline and fix",
+   "configuration": "see the Edition 2 report",
+   "unit": null,
+   "denominator": null,
+   "observation_window": null,
+   "validity": "not in this package",
+   "study_status": "UNAVAILABLE",
+   "evidence_class": "see the Edition 2 evidence ledger",
+   "observed": null,
+   "sources": []
+  }
+ ]
+}
