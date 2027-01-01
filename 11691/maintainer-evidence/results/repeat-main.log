@@ -1,0 +1,7 @@
+# as in the draft: exact upstream main 3d5633b06, file placed in the tree, default server settings
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 580 calls with a short deadline; of 7191 calls without, 5966 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   5966 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.24s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.279s

@@ -1,0 +1,12 @@
+--- a/common/persistence/sql/sqlplugin/db_handle.go
++++ b/common/persistence/sql/sqlplugin/db_handle.go
+@@ -155,6 +155,9 @@
+ }
+ 
+ func (h *DatabaseHandle) ConvertError(err error) error {
++	if err != nil {
++		println("CE", err.Error())
++	}
+ 	if h.needsRefresh(err) ||
+ 		errors.Is(err, driver.ErrBadConn) ||
+ 		errors.Is(err, io.ErrUnexpectedEOF) ||

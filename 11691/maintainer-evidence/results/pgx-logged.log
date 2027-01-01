@@ -1,0 +1,92 @@
+2027-01-01T08:25:47Z version=main plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 580 calls with a short deadline; of 7217 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.279s
+exit 0
+    163 CE timeout: context deadline exceeded
+     18 CE failed to connect to `user=temporal database=test_ree_aettlcnmeopisrsp`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     16 CE context deadline exceeded
+     12 CE failed to connect to `user=temporal database=test_ree_aettlcnmeopisrsp`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+      8 CE sql: no rows in result set
+      2 CE failed to connect to `user=temporal database=test_ree_aettlcnmeopisrsp`: 127.0.0.1:5432 (127.0.0.1): dial error: timeout: dial tcp 127.0.0.1:5432: i/o timeout
+2027-01-01T08:26:05Z version=main plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 580 calls with a short deadline; of 7225 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.284s
+exit 0
+    155 CE timeout: context deadline exceeded
+     19 CE failed to connect to `user=temporal database=test_enpt_tssorerpmeelcia`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     17 CE failed to connect to `user=temporal database=test_enpt_tssorerpmeelcia`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+      8 CE sql: no rows in result set
+      6 CE context deadline exceeded
+2027-01-01T08:26:23Z version=13763 plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 580 calls with a short deadline; of 7232 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.278s
+exit 0
+    150 CE timeout: context deadline exceeded
+    150 CEC conn-error false ctx-ended true | timeout: context deadline exceeded
+     18 CE failed to connect to `user=temporal database=test_eepstaps_itmlcneoerr`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     18 CE failed to connect to `user=temporal database=test_eepstaps_itmlcneoerr`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     18 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_eepstaps_itmlcneoerr`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     18 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_eepstaps_itmlcneoerr`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+      9 CE context deadline exceeded
+      9 CEC conn-error false ctx-ended true | context deadline exceeded
+      8 CE sql: no rows in result set
+      8 CEC conn-error false ctx-ended false | sql: no rows in result set
+      1 CE timeout: context already done: context deadline exceeded
+      1 CEC conn-error false ctx-ended true | timeout: context already done: context deadline exceeded
+2027-01-01T08:26:41Z version=main plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 578 calls with a short deadline; of 7119 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.255s
+exit 0
+    153 CE timeout: context deadline exceeded
+     28 CE failed to connect to `user=temporal database=test_crmsrp_oeesnepltieat`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     21 CE failed to connect to `user=temporal database=test_crmsrp_oeesnepltieat`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     13 CE context deadline exceeded
+      8 CE sql: no rows in result set
+      1 CE failed to connect to `user=temporal database=test_crmsrp_oeesnepltieat`: 127.0.0.1:5432 (127.0.0.1): dial error: timeout: context deadline exceeded
+2027-01-01T08:26:59Z version=main plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 580 calls with a short deadline; of 7180 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.286s
+exit 0
+    154 CE timeout: context deadline exceeded
+     31 CE failed to connect to `user=temporal database=test__rctspprosaemeniltee`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     20 CE failed to connect to `user=temporal database=test__rctspprosaemeniltee`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     12 CE context deadline exceeded
+      8 CE sql: no rows in result set
+2027-01-01T08:27:18Z version=13763 plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 579 calls with a short deadline; of 7127 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.27s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.294s
+exit 0
+    164 CE timeout: context deadline exceeded
+    164 CEC conn-error false ctx-ended true | timeout: context deadline exceeded
+     19 CE failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     19 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed to receive message: timeout: context deadline exceeded
+     15 CE failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     15 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: timeout: context deadline exceeded
+     11 CE context deadline exceeded
+     11 CEC conn-error false ctx-ended true | context deadline exceeded
+      8 CE sql: no rows in result set
+      8 CEC conn-error false ctx-ended false | sql: no rows in result set
+      1 CE timeout: context already done: context deadline exceeded
+      1 CE failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed to write startup message: timeout: context deadline exceeded
+      1 CE failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): dial error: timeout: context deadline exceeded
+      1 CEC conn-error false ctx-ended true | timeout: context already done: context deadline exceeded
+      1 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): failed to write startup message: timeout: context deadline exceeded
+      1 CEC conn-error false ctx-ended true | failed to connect to `user=temporal database=test_rpmeisl_etonpetrcaes`: 127.0.0.1:5432 (127.0.0.1): dial error: timeout: context deadline exceeded

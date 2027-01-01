@@ -1,0 +1,30 @@
+# code and command taken from DRAFT-COMMENT.md; 16.15 (Debian 16.15-1.pgdg13+2)
+## main 2026-12-31T19:44:21Z
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 586 calls with a short deadline; of 7869 calls without, 6706 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   6706 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.297s
+exit 0
+## 11730 2026-12-31T19:44:39Z
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 566 calls with a short deadline; of 6674 calls without, 0 failed; pool replaced 13 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.274s
+exit 0
+## 13763 2026-12-31T19:44:58Z
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 569 calls with a short deadline; of 6720 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.277s
+exit 0
+## both 2026-12-31T19:45:17Z
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6683 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.24s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.263s
+exit 0

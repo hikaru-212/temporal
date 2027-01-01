@@ -1,0 +1,32 @@
+## main sha256 aaf25d10a20aaa6986241a83b6ab2ec3daa3c97a3605c42396c8c92d883f360d
+go go1.27.4
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jmoiron/sqlx	v1.4.0	h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+	dep	github.com/lib/pq	v1.12.3	h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
+	build	-tags=test_dep
+	build	GOARCH=arm64
+	build	GOOS=linux
+## 11730 sha256 2e5e408b35bf19033abb2c2924849e75c91208f8ddf13cd0bf357c9892137f76
+go go1.27.4
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jmoiron/sqlx	v1.4.0	h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+	dep	github.com/lib/pq	v1.12.3	h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
+	build	-tags=test_dep
+	build	GOARCH=arm64
+	build	GOOS=linux
+## 13763 sha256 1922d6f13076bfc701605095c365f901363c855cb27f7d145be43c2436060600
+go go1.27.4
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jmoiron/sqlx	v1.4.0	h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+	dep	github.com/lib/pq	v1.12.3	h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
+	build	-tags=test_dep
+	build	GOARCH=arm64
+	build	GOOS=linux
+## both sha256 e64afc09c9b7e880f283d9eb63ce549b5d72d4e754a208ce6248d16866b9f81d
+go go1.27.4
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jmoiron/sqlx	v1.4.0	h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+	dep	github.com/lib/pq	v1.12.3	h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
+	build	-tags=test_dep
+	build	GOARCH=arm64
+	build	GOOS=linux

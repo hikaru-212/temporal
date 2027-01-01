@@ -1,0 +1,115 @@
+2027-01-01T08:19:28Z version=main plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 586 calls with a short deadline; of 8026 calls without, 6790 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   6790 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.27s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.297s
+exit 0
+2027-01-01T08:19:47Z version=11730 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 570 calls with a short deadline; of 6924 calls without, 0 failed; pool replaced 13 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.296s
+exit 0
+2027-01-01T08:20:08Z version=13763 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 562 calls with a short deadline; of 6812 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.281s
+exit 0
+2027-01-01T08:20:29Z version=both plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 571 calls with a short deadline; of 6810 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.273s
+exit 0
+2027-01-01T08:20:48Z version=13763 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 571 calls with a short deadline; of 6822 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.276s
+exit 0
+2027-01-01T08:21:06Z version=both plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 571 calls with a short deadline; of 6820 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.22s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.242s
+exit 0
+2027-01-01T08:21:24Z version=main plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 590 calls with a short deadline; of 8196 calls without, 7386 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   7386 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.305s
+exit 0
+2027-01-01T08:21:43Z version=11730 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6742 calls without, 0 failed; pool replaced 13 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.250s
+exit 0
+2027-01-01T08:22:01Z version=both plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6715 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.251s
+exit 0
+2027-01-01T08:22:19Z version=11730 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6701 calls without, 0 failed; pool replaced 13 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.29s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.311s
+exit 0
+2027-01-01T08:22:38Z version=main plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 590 calls with a short deadline; of 8151 calls without, 7153 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   7153 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.36s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.385s
+exit 0
+2027-01-01T08:22:56Z version=13763 plugin=postgres12
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12: 567 calls with a short deadline; of 6666 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.257s
+exit 0
+2027-01-01T08:23:14Z version=main plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 578 calls with a short deadline; of 7178 calls without, 0 failed; pool replaced 1 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.27s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.291s
+exit 0
+2027-01-01T08:23:32Z version=11730 plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 578 calls with a short deadline; of 7201 calls without, 0 failed; pool replaced 1 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.24s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.263s
+exit 0
+2027-01-01T08:23:51Z version=13763 plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 579 calls with a short deadline; of 7221 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.27s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.296s
+exit 0
+2027-01-01T08:24:09Z version=both plugin=postgres12_pgx
+=== RUN   TestProbeExpiredDeadlines
+    deadline_pool_test.go:78: PROBE postgres12_pgx: 580 calls with a short deadline; of 7213 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+ok  	go.temporal.io/server/common/persistence/tests	16.289s
+exit 0

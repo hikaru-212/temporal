@@ -1,0 +1,100 @@
+2026-12-31T19:10:45Z version=main plugin=postgres12 load=2.75
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 588 calls with a short deadline; of 8160 calls without, 6999 failed; pool replaced 15 times in 15 s
+    zz_probe_test.go:80: PROBE   6999 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.26s)
+PASS
+exit 0
+2026-12-31T19:11:01Z version=11730 plugin=postgres12 load=2.21
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 569 calls with a short deadline; of 6775 calls without, 0 failed; pool replaced 13 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.24s)
+PASS
+exit 0
+2026-12-31T19:11:18Z version=13763 plugin=postgres12 load=2.51
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6784 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.21s)
+PASS
+exit 0
+2026-12-31T19:11:34Z version=both plugin=postgres12 load=2.71
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 570 calls with a short deadline; of 6759 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.24s)
+PASS
+exit 0
+2026-12-31T19:11:50Z version=13763 plugin=postgres12 load=2.26
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 571 calls with a short deadline; of 6754 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+exit 0
+2026-12-31T19:12:06Z version=both plugin=postgres12 load=2.96
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 570 calls with a short deadline; of 6770 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.22s)
+PASS
+exit 0
+2026-12-31T19:12:23Z version=main plugin=postgres12 load=3.53
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 586 calls with a short deadline; of 8094 calls without, 6749 failed; pool replaced 15 times in 15 s
+    zz_probe_test.go:80: PROBE   6749 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.21s)
+PASS
+exit 0
+2026-12-31T19:12:39Z version=11730 plugin=postgres12 load=2.75
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 569 calls with a short deadline; of 6726 calls without, 0 failed; pool replaced 14 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+exit 0
+2026-12-31T19:12:55Z version=both plugin=postgres12 load=2.81
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6631 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+exit 0
+2026-12-31T19:13:11Z version=11730 plugin=postgres12 load=3.45
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6698 calls without, 0 failed; pool replaced 14 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+exit 0
+2026-12-31T19:13:28Z version=main plugin=postgres12 load=2.88
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 580 calls with a short deadline; of 7242 calls without, 6388 failed; pool replaced 15 times in 15 s
+    zz_probe_test.go:80: PROBE   6388 x UpdateShard: failed to start transaction: no usable database connection found
+--- PASS: TestProbeExpiredDeadlines (16.22s)
+PASS
+exit 0
+2026-12-31T19:13:44Z version=13763 plugin=postgres12 load=2.72
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12: 568 calls with a short deadline; of 6638 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.25s)
+PASS
+exit 0
+2026-12-31T19:14:00Z version=main plugin=postgres12_pgx load=2.15
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12_pgx: 574 calls with a short deadline; of 6899 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+exit 0
+2026-12-31T19:14:16Z version=11730 plugin=postgres12_pgx load=2.42
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12_pgx: 576 calls with a short deadline; of 6925 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.27s)
+PASS
+exit 0
+2026-12-31T19:14:33Z version=13763 plugin=postgres12_pgx load=2.97
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12_pgx: 574 calls with a short deadline; of 6895 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+exit 0
+2026-12-31T19:14:49Z version=both plugin=postgres12_pgx load=2.79
+=== RUN   TestProbeExpiredDeadlines
+    zz_probe_test.go:78: PROBE postgres12_pgx: 574 calls with a short deadline; of 6902 calls without, 0 failed; pool replaced 0 times in 15 s
+--- PASS: TestProbeExpiredDeadlines (16.23s)
+PASS
+exit 0
+done

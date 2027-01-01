@@ -1,0 +1,22 @@
+--- a/common/persistence/sql/sqlplugin/db_handle.go
++++ b/common/persistence/sql/sqlplugin/db_handle.go
+@@ -156,6 +156,9 @@
+ }
+ 
+ func (h *DatabaseHandle) ConvertError(err error) error {
++	if err != nil {
++		println("CE", err.Error())
++	}
+ 	if h.isConnectionError(err) {
+ 		h.reconnect(true)
+ 		return serviceerror.NewUnavailablef("database connection lost: %s", err.Error())
+@@ -168,6 +171,9 @@
+ // discarding that one connection. In that case the pool is left alone and the error wraps ctx.Err(),
+ // so callers can tell it apart from a database outage.
+ func (h *DatabaseHandle) ConvertErrorContext(ctx context.Context, err error) error {
++	if err != nil {
++		println("CEC conn-error", h.isConnectionError(err), "ctx-ended", ctx.Err() != nil, "|", err.Error())
++	}
+ 	if ctxErr := ctx.Err(); ctxErr != nil && h.isConnectionError(err) {
+ 		return fmt.Errorf("%w: %v", ctxErr, err)
+ 	}

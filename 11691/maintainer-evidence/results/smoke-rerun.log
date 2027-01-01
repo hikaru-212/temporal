@@ -1,0 +1,79 @@
+## unpatched
+=== RUN   TestTxExecuteCommitAfterContextDone
+=== PAUSE TestTxExecuteCommitAfterContextDone
+=== CONT  TestTxExecuteCommitAfterContextDone
+=== RUN   TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== RUN   TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== RUN   TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== NAME  TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+    common_test.go:83: 
+        	Error Trace:	go.temporal.io/server/common/persistence/sql/common_test.go:83
+        	Error:      	Target error should be in err chain:
+        	            	expected: "context canceled"
+        	            	in chain: "op: failed to commit transaction: sql: transaction has already been committed or rolled back"
+        	Test:       	TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+--- FAIL: TestTxExecuteCommitAfterContextDone (0.00s)
+    --- PASS: TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel (0.00s)
+    --- FAIL: TestTxExecuteCommitAfterContextDone/tx_done_after_cancel (0.00s)
+    --- PASS: TestTxExecuteCommitAfterContextDone/tx_done_without_cancel (0.00s)
+FAIL
+FAIL	go.temporal.io/server/common/persistence/sql	0.012s
+=== RUN   TestDatabaseHandleThrottledForcedReconnectKeepsPool
+=== PAUSE TestDatabaseHandleThrottledForcedReconnectKeepsPool
+=== CONT  TestDatabaseHandleThrottledForcedReconnectKeepsPool
+    db_handle_test.go:91: 
+        	Error Trace:	go.temporal.io/server/common/persistence/sql/sqlplugin/db_handle_test.go:91
+        	Error:      	Not same: 
+        	            	expected: &sqlx.DB{DB:(*sql.DB)(0x202e9cb375f0), driverName:"fake", unsafe:false, Mapper:(*reflectx.Mapper)(0x202e9c910b10)} (*sqlx.DB)(0x202e9c910bd0)
+        	            	actual  : (*sqlx.DB)(nil) (*sqlx.DB)(0x0)
+        	Test:       	TestDatabaseHandleThrottledForcedReconnectKeepsPool
+        	Messages:   	throttled refresh must not discard the current pool
+--- FAIL: TestDatabaseHandleThrottledForcedReconnectKeepsPool (0.00s)
+FAIL
+FAIL	go.temporal.io/server/common/persistence/sql/sqlplugin	0.012s
+FAIL
+## 11730
+testing: warning: no tests to run
+PASS
+ok  	go.temporal.io/server/common/persistence/sql	0.011s [no tests to run]
+=== RUN   TestDatabaseHandleThrottledForcedReconnectKeepsPool
+=== PAUSE TestDatabaseHandleThrottledForcedReconnectKeepsPool
+=== CONT  TestDatabaseHandleThrottledForcedReconnectKeepsPool
+--- PASS: TestDatabaseHandleThrottledForcedReconnectKeepsPool (0.00s)
+PASS
+ok  	go.temporal.io/server/common/persistence/sql/sqlplugin	0.013s
+## 13763
+=== RUN   TestTxExecuteCommitAfterContextDone
+=== PAUSE TestTxExecuteCommitAfterContextDone
+=== CONT  TestTxExecuteCommitAfterContextDone
+=== RUN   TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== RUN   TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== RUN   TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+=== PAUSE TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/tx_done_after_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/tx_done_without_cancel
+=== CONT  TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel
+--- PASS: TestTxExecuteCommitAfterContextDone (0.00s)
+    --- PASS: TestTxExecuteCommitAfterContextDone/tx_done_after_cancel (0.00s)
+    --- PASS: TestTxExecuteCommitAfterContextDone/tx_done_without_cancel (0.00s)
+    --- PASS: TestTxExecuteCommitAfterContextDone/other_commit_error_after_cancel (0.00s)
+PASS
+ok  	go.temporal.io/server/common/persistence/sql	0.012s
+=== RUN   TestDatabaseHandleConvertErrorContext
+=== RUN   TestDatabaseHandleConvertErrorContext/connection_error_after_cancel_keeps_the_pool
+=== RUN   TestDatabaseHandleConvertErrorContext/connection_error_with_live_context_reconnects
+=== RUN   TestDatabaseHandleConvertErrorContext/other_errors_and_nil_are_unchanged
+--- PASS: TestDatabaseHandleConvertErrorContext (0.00s)
+    --- PASS: TestDatabaseHandleConvertErrorContext/connection_error_after_cancel_keeps_the_pool (0.00s)
+    --- PASS: TestDatabaseHandleConvertErrorContext/connection_error_with_live_context_reconnects (0.00s)
+    --- PASS: TestDatabaseHandleConvertErrorContext/other_errors_and_nil_are_unchanged (0.00s)
+PASS
+ok  	go.temporal.io/server/common/persistence/sql/sqlplugin	0.012s

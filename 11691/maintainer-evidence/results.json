@@ -1,0 +1,770 @@
+{
+ "issue": "https://github.com/temporalio/temporal/issues/11691",
+ "kinds": {
+  "exact": "follows from the files and should be the same everywhere",
+  "measured": "follows from the logs too, but depends on timing and on the machine: a new run shows the same behavior with other numbers"
+ },
+ "versions": {
+  "main": "3d5633b060526deb3c357ed5158a7518b1004c45",
+  "11730": "main + pull request 11730 at 775c58b76371f2340f878f9770c81cda49953d6e",
+  "13763": "main + pull request 13763 at fa358db393bb26a47ee3791565f48c2a463bd53b",
+  "both": "main + both, without the db_handle_test.go of 13763"
+ },
+ "environment": {
+  "postgresql": "16.15, Docker image postgres@sha256:a3b7f434b2dc57ce85a67e171163eb8ab1a1ebcb39d27484661f26b1dfbe30d6, data in memory",
+  "max_connections": {
+   "runs.log": 300,
+   "repeat-all.log": 100,
+   "repeat-main.log": 100,
+   "logged-errors.log": 100,
+   "reproduce-quick.log": 300,
+   "reproduce-rerun.log": 300,
+   "logged-errors-rerun.log": 300,
+   "pgx-logged.log": 300
+  },
+  "platform": "linux/arm64, one machine"
+ },
+ "results": [
+  {
+   "id": "ALL-1",
+   "kind": "exact",
+   "summary": "51 probe runs in 8 logs, 37 with lib/pq and 14 with pgx; none is listed twice, and none overlaps another",
+   "sources": [
+    "results/runs.log",
+    "results/repeat-all.log",
+    "results/repeat-main.log",
+    "results/reproduce-quick.log",
+    "results/reproduce-rerun.log",
+    "results/pgx-logged.log",
+    "results/logged-errors.log",
+    "results/logged-errors-rerun.log"
+   ],
+   "observed": {
+    "runs": 51,
+    "by_log": {
+     "runs": 16,
+     "repeat-all": 4,
+     "repeat-main": 1,
+     "reproduce-quick": 4,
+     "reproduce-rerun": 16,
+     "pgx-logged": 6,
+     "logged-errors": 2,
+     "logged-errors-rerun": 2
+    },
+    "by_plugin": {
+     "postgres12": 37,
+     "postgres12_pgx": 14
+    }
+   }
+  },
+  {
+   "id": "RUN-1",
+   "kind": "exact",
+   "summary": "16 complete runs, one at a time; every round has each of the four versions once",
+   "sources": [
+    "results/runs.log"
+   ],
+   "observed": {
+    "runs": 16,
+    "rounds": [
+     [
+      "main",
+      "11730",
+      "13763",
+      "both"
+     ],
+     [
+      "13763",
+      "both",
+      "main",
+      "11730"
+     ],
+     [
+      "both",
+      "11730",
+      "main",
+      "13763"
+     ],
+     [
+      "main",
+      "11730",
+      "13763",
+      "both"
+     ]
+    ],
+    "plugins": [
+     [
+      "postgres12"
+     ],
+     [
+      "postgres12"
+     ],
+     [
+      "postgres12"
+     ],
+     [
+      "postgres12_pgx"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "LIBPQ-1",
+   "kind": "measured",
+   "summary": "lib/pq: main 20,136 of 23,496 calls without a deadline failed; #11730, #13763 and both: none",
+   "sources": [
+    "results/runs.log"
+   ],
+   "observed": {
+    "main": {
+     "runs": 3,
+     "failed": [
+      6999,
+      6749,
+      6388
+     ],
+     "calls": [
+      8160,
+      8094,
+      7242
+     ],
+     "new_pools": [
+      15,
+      15,
+      15
+     ]
+    },
+    "11730": {
+     "runs": 3,
+     "failed": [
+      0,
+      0,
+      0
+     ],
+     "calls": [
+      6775,
+      6726,
+      6698
+     ],
+     "new_pools": [
+      13,
+      14,
+      14
+     ]
+    },
+    "13763": {
+     "runs": 3,
+     "failed": [
+      0,
+      0,
+      0
+     ],
+     "calls": [
+      6784,
+      6754,
+      6638
+     ],
+     "new_pools": [
+      0,
+      0,
+      0
+     ]
+    },
+    "both": {
+     "runs": 3,
+     "failed": [
+      0,
+      0,
+      0
+     ],
+     "calls": [
+      6759,
+      6770,
+      6631
+     ],
+     "new_pools": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "PGX-1",
+   "kind": "measured",
+   "summary": "pgx: no failed call and no new pool in any version (one run each)",
+   "sources": [
+    "results/runs.log"
+   ],
+   "observed": {
+    "main": {
+     "runs": 1,
+     "failed": [
+      0
+     ],
+     "calls": [
+      6899
+     ],
+     "new_pools": [
+      0
+     ]
+    },
+    "11730": {
+     "runs": 1,
+     "failed": [
+      0
+     ],
+     "calls": [
+      6925
+     ],
+     "new_pools": [
+      0
+     ]
+    },
+    "13763": {
+     "runs": 1,
+     "failed": [
+      0
+     ],
+     "calls": [
+      6895
+     ],
+     "new_pools": [
+      0
+     ]
+    },
+    "both": {
+     "runs": 1,
+     "failed": [
+      0
+     ],
+     "calls": [
+      6902
+     ],
+     "new_pools": [
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "ERR-1",
+   "kind": "measured",
+   "summary": "all 73,384 failed calls of all 51 runs have the same text, \"no usable database connection found\"; they are all from main with lib/pq",
+   "sources": [
+    "results/runs.log",
+    "results/repeat-all.log",
+    "results/repeat-main.log",
+    "results/reproduce-quick.log",
+    "results/reproduce-rerun.log",
+    "results/pgx-logged.log",
+    "results/logged-errors.log",
+    "results/logged-errors-rerun.log"
+   ],
+   "observed": {
+    "runs": 51,
+    "failed": 73384,
+    "failed_by_log": {
+     "runs": 20136,
+     "repeat-all": 6706,
+     "repeat-main": 5966,
+     "reproduce-quick": 6183,
+     "reproduce-rerun": 21329,
+     "pgx-logged": 0,
+     "logged-errors": 6034,
+     "logged-errors-rerun": 7030
+    },
+    "texts": 1
+   }
+  },
+  {
+   "id": "LOG-1",
+   "kind": "measured",
+   "summary": "with #13763, 73 of 73 connection errors came after the caller's context had ended, and none reached the refresh",
+   "sources": [
+    "results/logged-errors.log"
+   ],
+   "observed": {
+    "pr13763": {
+     "connection_errors": 73,
+     "after_context_ended": 73,
+     "texts": [
+      "driver: bad connection"
+     ],
+     "reached_refresh": 0,
+     "new_pools": 0,
+     "failed": 0,
+     "calls": 6688
+    },
+    "main": {
+     "connection_errors": 17,
+     "new_pools": 15,
+     "failed": 6034,
+     "calls": 7309
+    }
+   }
+  },
+  {
+   "id": "REP-1",
+   "kind": "measured",
+   "summary": "repeats on the same day: main 85% and 83% failed, the other versions none",
+   "sources": [
+    "results/repeat-all.log",
+    "results/repeat-main.log"
+   ],
+   "observed": {
+    "all_versions": {
+     "main": {
+      "runs": 1,
+      "failed": [
+       6706
+      ],
+      "calls": [
+       7869
+      ],
+      "new_pools": [
+       15
+      ]
+     },
+     "11730": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       6674
+      ],
+      "new_pools": [
+       13
+      ]
+     },
+     "13763": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       6720
+      ],
+      "new_pools": [
+       0
+      ]
+     },
+     "both": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       6683
+      ],
+      "new_pools": [
+       0
+      ]
+     }
+    },
+    "main": {
+     "main": {
+      "runs": 1,
+      "failed": [
+       5966
+      ],
+      "calls": [
+       7191
+      ],
+      "new_pools": [
+       15
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "REP-2",
+   "kind": "measured",
+   "summary": "all commands of REPRODUCE.md from new sources, same machine: main 78 to 90% failed, the other versions none",
+   "sources": [
+    "results/reproduce-quick.log",
+    "results/reproduce-rerun.log"
+   ],
+   "observed": {
+    "libpq": {
+     "main": {
+      "runs": 4,
+      "failed": [
+       6183,
+       6790,
+       7386,
+       7153
+      ],
+      "calls": [
+       7951,
+       8026,
+       8196,
+       8151
+      ],
+      "new_pools": [
+       15,
+       15,
+       15,
+       15
+      ]
+     },
+     "11730": {
+      "runs": 4,
+      "failed": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "calls": [
+       6734,
+       6924,
+       6742,
+       6701
+      ],
+      "new_pools": [
+       14,
+       13,
+       13,
+       13
+      ]
+     },
+     "13763": {
+      "runs": 4,
+      "failed": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "calls": [
+       6794,
+       6812,
+       6822,
+       6666
+      ],
+      "new_pools": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "both": {
+      "runs": 4,
+      "failed": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "calls": [
+       6684,
+       6810,
+       6820,
+       6715
+      ],
+      "new_pools": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pgx": {
+     "main": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       7178
+      ],
+      "new_pools": [
+       1
+      ]
+     },
+     "11730": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       7201
+      ],
+      "new_pools": [
+       1
+      ]
+     },
+     "13763": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       7221
+      ],
+      "new_pools": [
+       0
+      ]
+     },
+     "both": {
+      "runs": 1,
+      "failed": [
+       0
+      ],
+      "calls": [
+       7213
+      ],
+      "new_pools": [
+       0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "LOG-2",
+   "kind": "measured",
+   "summary": "the same the next day: 90 of 90",
+   "sources": [
+    "results/logged-errors-rerun.log"
+   ],
+   "observed": {
+    "pr13763": {
+     "connection_errors": 90,
+     "after_context_ended": 90,
+     "texts": [
+      "driver: bad connection"
+     ],
+     "reached_refresh": 0,
+     "new_pools": 0,
+     "failed": 0,
+     "calls": 6709
+    },
+    "main": {
+     "connection_errors": 15,
+     "new_pools": 15,
+     "failed": 7030,
+     "calls": 8160
+    }
+   }
+  },
+  {
+   "id": "PGX-2",
+   "kind": "measured",
+   "summary": "pgx: no failed call in 14 runs; one new pool in 2 of them, cause not logged; no connection error in the 6 logged runs",
+   "sources": [
+    "results/runs.log",
+    "results/reproduce-rerun.log",
+    "results/pgx-logged.log"
+   ],
+   "observed": {
+    "runs": 14,
+    "failed": 0,
+    "calls": 99534,
+    "replaced": [
+     [
+      "reproduce-rerun",
+      "main",
+      1
+     ],
+     [
+      "reproduce-rerun",
+      "11730",
+      1
+     ]
+    ],
+    "runs_without_13763": 8,
+    "logged_runs": 6,
+    "logged_connection_errors": 0
+   }
+  },
+  {
+   "id": "UNIT-1",
+   "kind": "exact",
+   "summary": "the unit tests of both pull requests fail on main and pass with the change",
+   "sources": [
+    "results/smoke-rerun.log"
+   ],
+   "observed": {
+    "unpatched": {
+     "TestDatabaseHandleThrottledForcedReconnectKeepsPool": "FAIL",
+     "TestTxExecuteCommitAfterContextDone": "FAIL"
+    },
+    "11730": {
+     "TestDatabaseHandleThrottledForcedReconnectKeepsPool": "PASS"
+    },
+    "13763": {
+     "TestTxExecuteCommitAfterContextDone": "PASS",
+     "TestDatabaseHandleConvertErrorContext": "PASS"
+    }
+   }
+  },
+  {
+   "id": "DB-1",
+   "kind": "exact",
+   "summary": "PostgreSQL 16.15: one start, no FATAL, PANIC or restart; only statements cancelled at the client's request. The log has no entry from the last 4 runs (pgx)",
+   "sources": [
+    "results/postgres-runs.log",
+    "results/postgres-repeat.log",
+    "results/runner/run.sh"
+   ],
+   "observed": {
+    "postgres-runs": {
+     "version": "16.15",
+     "fatal_or_panic": 0,
+     "cancelled_statements": 25,
+     "last_entry": "2026-12-31T19:13:54Z",
+     "runs_started_after_last_entry": 4
+    },
+    "postgres-repeat": {
+     "version": "16.15",
+     "fatal_or_panic": 0,
+     "cancelled_statements": 9,
+     "last_entry": "2026-12-31T19:46:16Z",
+     "runs_started_after_last_entry": 0
+    }
+   }
+  },
+  {
+   "id": "PROBE-1",
+   "kind": "exact",
+   "summary": "all counts are within what the pauses in the probe and the one-second limit allow",
+   "sources": [
+    "probe/deadline_pool_test.go"
+   ],
+   "observed": {
+    "runs": 51,
+    "runs_with_duration": 47,
+    "seconds": 15,
+    "callers": 8,
+    "short_deadline_callers": 2,
+    "pool": 10,
+    "deadline_us": [
+     300,
+     3000
+    ],
+    "pause_ms": 10,
+    "short_pause_ms": 50
+   }
+  },
+  {
+   "id": "BUILD-1",
+   "kind": "exact",
+   "summary": "four different binaries with the same drivers, built from the listed sources",
+   "sources": [
+    "results/build-info.txt",
+    "results/build.log",
+    "probe/tested-sources.sha256"
+   ],
+   "observed": {
+    "go": "1.27.4",
+    "lib_pq": "1.12.3",
+    "pgx": "5.13.0",
+    "sqlx": "1.4.0"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "file": "results/runs.log",
+   "sha256": "03f61150dba78c272c5296f2b626a54924c8ee2cca779505e0441759ca492271",
+   "what": "The 16 runs of the study, 2026-12-31. Unedited. \"zz_probe_test.go\" is probe/deadline_pool_test.go under the name that build.sh gave it."
+  },
+  {
+   "file": "results/postgres-runs.log",
+   "sha256": "98148e6592889430d3d4152f276c130b116074b4da0dc962149437af6629ba4a",
+   "what": "PostgreSQL log of these 16 runs. Unedited. Its last entry is from run 12. run.sh copied it after run 16 and before it stopped the server."
+  },
+  {
+   "file": "results/plan.md",
+   "sha256": "08bd35c7ad2306211c739c55dbd6b3734f2128a7a97a99f92ae232dfad595072",
+   "what": "Question and expectations, written before the first run. Unedited."
+  },
+  {
+   "file": "results/build.log",
+   "sha256": "ce788a0a9f96c48fa1320dc0d0a7ddbe15726dd7ac3b34de81479f984a44a0f3",
+   "what": "Build of the four versions. Unedited. The binaries are not in this package."
+  },
+  {
+   "file": "results/runner/build.sh",
+   "sha256": "4354eb8ac73b3f90b40a9c38fb72a89f9b47cc7b7483ae2c2f6cfaa81a6d3bdf",
+   "what": "The script that built them. For the record; use REPRODUCE.md. For \"both\" it leaves out all test files of 13763, REPRODUCE.md only db_handle_test.go; the production files are the same."
+  },
+  {
+   "file": "results/runner/run.sh",
+   "sha256": "407552e015981e5dea55480288deba105a6cdd071a720fa3fe622c0e3c5322cd",
+   "what": "The script that ran them. For the record; use REPRODUCE.md. Folder and container names are those of the author."
+  },
+  {
+   "file": "results/repeat-main.log",
+   "sha256": "8ffbc8d0557e80d1b76d320a9172eff17dd12427b22a4677c06fb6f45b26a96e",
+   "what": "One more run of main, 2026-12-31. Unedited. Its PostgreSQL log was not kept. \"the draft\" in its first line was a draft of the issue comment, with the same probe and command."
+  },
+  {
+   "file": "results/repeat-all.log",
+   "sha256": "00e16e5a6d21ddc7ec86234affbc03655376906011d1809972c8b8a313234b6b",
+   "what": "One more run of each version from new source trees, 2026-12-31. Unedited. \"DRAFT-COMMENT.md\" in its first line was a draft that contained the same probe and command."
+  },
+  {
+   "file": "results/logged-errors.log",
+   "sha256": "a1d098536953bf1609f97b40514da630cfb650c0bad832138f8e6b2e054d5529",
+   "what": "Two extra runs with probe/logging-*.diff: result lines, and the logged errors counted with \"sort | uniq -c\". The complete output was not kept."
+  },
+  {
+   "file": "results/postgres-repeat.log",
+   "sha256": "ca0f160336384d5b237ff23bf10f91a92dc3aa0c0ee373840428ca7b09da5868",
+   "what": "PostgreSQL log of repeat-all.log and logged-errors.log. Unedited. The runs in logged-errors.log have no times."
+  },
+  {
+   "file": "results/build-info.txt",
+   "sha256": "b01817b4a29601a24792ae9ace32525114e041c95679fc688f6ab97c6954b20c",
+   "what": "Extract of \"go version -m\" for the four binaries, without local paths. The binaries are not in this package, so it cannot be extracted again."
+  },
+  {
+   "file": "results/reproduce-quick.log",
+   "sha256": "6d5768c9d04d86c61bbcdd2b0b4b248234facc387972ade2edce32af301d52c6",
+   "what": "Output of step 4 of REPRODUCE.md, 2027-01-01, same machine, sources fetched from GitHub. Another workload was running. Not part of the results tables."
+  },
+  {
+   "file": "results/reproduce-rerun.log",
+   "sha256": "2ed1d50e57ef3fa997ad0f023fa8baf4b2e7f214552837d98e30ebb13ffa3642",
+   "what": "Output of step 5 of REPRODUCE.md, in the same way."
+  },
+  {
+   "file": "results/logged-errors-rerun.log",
+   "sha256": "bb50e61136274cf15266b4298b21bd00d38adb3edf99f191431c6b06244d2889",
+   "what": "Output of step 6 of REPRODUCE.md, in the same way."
+  },
+  {
+   "file": "results/pgx-logged.log",
+   "sha256": "b6bca775b316d4cb731bfe6b70304facc03d6a79a58bb47f5d793db20c4b45a6",
+   "what": "Six extra pgx runs with probe/logging-*.diff, 2027-01-01. The number of runs was fixed before. Logged errors counted with \"sort | uniq -c\"."
+  },
+  {
+   "file": "results/smoke-rerun.log",
+   "sha256": "dd8762dea3a6f2bd08a9c3a97aad3911d8e79552b8bea976ad9c7a62af0af6ed",
+   "what": "Output of step 2 of REPRODUCE.md, 2027-01-01."
+  },
+  {
+   "file": "probe/deadline_pool_test.go",
+   "sha256": "c1bb824fe26d3b73695acf94781ece91516c72f26600f33310e9b944b1197d05",
+   "what": "The probe of all runs, byte for byte."
+  },
+  {
+   "file": "probe/logging-main.diff",
+   "sha256": "21dfa400c1e01c106bbf16c3bd716d222fd5f06f35b1822f041e3b9d63beff42",
+   "what": "Logging for the extra run of main."
+  },
+  {
+   "file": "probe/logging-13763.diff",
+   "sha256": "6d75221e67f8b85c3261e234d5257991f28e06206982db855bee945f5cbc8398",
+   "what": "Logging for the extra run of main + #13763."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+## main
+exit 0
+    deadline_pool_test.go:78: PROBE postgres12: 579 calls with a short deadline; of 7309 calls without, 6034 failed; pool replaced 15 times in 15 s
+    deadline_pool_test.go:80: PROBE   6034 x UpdateShard: failed to start transaction: no usable database connection found
+     67 CE context deadline exceeded
+     17 CE driver: bad connection
+      8 CE sql: no rows in result set
+      1 CE pq: canceling statement due to user request (57014)
+## 13763
+exit 0
+    deadline_pool_test.go:78: PROBE postgres12: 569 calls with a short deadline; of 6688 calls without, 0 failed; pool replaced 0 times in 15 s
+    223 CE context deadline exceeded
+    223 CEC conn-error false ctx-ended true | context deadline exceeded
+     73 CEC conn-error true ctx-ended true | driver: bad connection
+      8 CE sql: no rows in result set
+      8 CEC conn-error false ctx-ended false | sql: no rows in result set
+      2 CE pq: canceling statement due to user request (57014)
+      2 CEC conn-error false ctx-ended true | pq: canceling statement due to user request (57014)
