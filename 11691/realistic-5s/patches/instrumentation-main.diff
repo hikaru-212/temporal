@@ -1,0 +1,50 @@
+--- a/db_handle.go
++++ b/db_handle.go
+@@ -79,12 +79,14 @@
+ 	}
+ 
+ 	prevConn := h.db.Load()
++	r5s("reconnect_enter", "force", force, "had_pool", prevConn != nil, "pool", r5sID(prevConn), "since_last_refresh_ms", float64(h.timeSource.Now().Sub(h.lastRefresh).Microseconds())/1000)
+ 	if prevConn != nil {
+ 		if !force {
+ 			// Another goroutine already reconnected
+ 			return prevConn
+ 		}
+ 
++		r5s("pool_removed", "pool", r5sID(prevConn))
+ 		h.db.Store(nil)
+ 		// Store `nil` to prevent other goroutines from slamming the now-unusable database with
+ 		// transactions we know will fail
+@@ -96,6 +98,7 @@
+ 	now := h.timeSource.Now()
+ 	lastRefresh := h.lastRefresh
+ 	if now.Sub(lastRefresh) < sessionRefreshMinInternal {
++		r5s("refresh_throttled", "had_pool_after", h.db.Load() != nil)
+ 		h.logger.Warn("sql handle: did not refresh database connection pool because the last refresh was too close",
+ 			tag.Duration("min_refresh_interval_seconds", sessionRefreshMinInternal))
+ 		handler := h.metrics.WithTags(metrics.FailureTag("throttle"))
+@@ -106,6 +109,7 @@
+ 	h.lastRefresh = now
+ 	newConn, err := h.connect()
+ 	if err != nil {
++		r5s("refresh_connect_failed", "err", err)
+ 		h.logger.Error("sql handle: unable to refresh database connection pool", tag.Error(err))
+ 		handler := h.metrics.WithTags(metrics.FailureTag("error"))
+ 		metrics.PersistenceSessionRefreshFailures.With(handler).Record(1)
+@@ -113,6 +117,7 @@
+ 	}
+ 
+ 	h.db.Store(newConn)
++	r5s("pool_installed", "pool", r5sID(newConn))
+ 	return newConn
+ }
+ 
+@@ -154,7 +159,7 @@
+ 	return invalidConn{}
+ }
+ 
+-func (h *DatabaseHandle) ConvertError(err error) error {
++func (h *DatabaseHandle) convertErrorOriginal(err error) error {
+ 	if h.needsRefresh(err) ||
+ 		errors.Is(err, driver.ErrBadConn) ||
+ 		errors.Is(err, io.ErrUnexpectedEOF) ||

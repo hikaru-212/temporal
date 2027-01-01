@@ -1,0 +1,18 @@
+Written 2027-01-01T10:25:46Z, before the batches had finished. Known then: the trial runs in trials.
+A, D, E, E2: Docker confirmed the freeze, which lasted 6.0 to 6.2 s
+A, D, E: every target waited in PREPARE of UPDATE shards, both at the start and 5.5 s into the stall
+A, B, C, E, E2: the deadline expired 5.0 s after the call began
+A, E, E2: no call returned at its deadline; all returned after the resume
+A main: one ErrBadConn, one pool replaced, no unrelated call failed for lack of a pool
+E main: every target ended as ErrBadConn; a second refresh came within 1 s and was throttled
+E main: there was no pool for 0.9 to 1.1 s, and unrelated calls failed on a healthy server
+E2 main: the number of ErrBadConn equals the number of calls in PREPARE of UPDATE shards at the freeze
+E2 main: unrelated calls failed for lack of a pool if, and only if, two or more calls were in that stage
+E2 main without proxy and without observation points: at least one run had the outage
+B: PostgreSQL answered with 57014 before the lock was released; no refresh
+C: the calls ended at the deadline without a connection; no refresh
+D: with 30 s, every call succeeded after the same stall; no refresh
+N1, N2 (no stall): no failure, no refresh
+#11730, E: one pool replaced, the other refreshes throttled, no unrelated call failed for lack of a pool
+{v}, E: ErrBadConn still arrived, but no refresh was forced and no unrelated call failed
+patched versions, E2: no unrelated call failed for lack of a pool

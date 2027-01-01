@@ -1,0 +1,59 @@
+--- a/db_handle.go
++++ b/db_handle.go
+@@ -80,12 +80,14 @@
+ 	}
+ 
+ 	prevConn := h.db.Load()
++	r5s("reconnect_enter", "force", force, "had_pool", prevConn != nil, "pool", r5sID(prevConn), "since_last_refresh_ms", float64(h.timeSource.Now().Sub(h.lastRefresh).Microseconds())/1000)
+ 	if prevConn != nil {
+ 		if !force {
+ 			// Another goroutine already reconnected
+ 			return prevConn
+ 		}
+ 
++		r5s("pool_removed", "pool", r5sID(prevConn))
+ 		h.db.Store(nil)
+ 		// Store `nil` to prevent other goroutines from slamming the now-unusable database with
+ 		// transactions we know will fail
+@@ -97,6 +99,7 @@
+ 	now := h.timeSource.Now()
+ 	lastRefresh := h.lastRefresh
+ 	if now.Sub(lastRefresh) < sessionRefreshMinInternal {
++		r5s("refresh_throttled", "had_pool_after", h.db.Load() != nil)
+ 		h.logger.Warn("sql handle: did not refresh database connection pool because the last refresh was too close",
+ 			tag.Duration("min_refresh_interval_seconds", sessionRefreshMinInternal))
+ 		handler := h.metrics.WithTags(metrics.FailureTag("throttle"))
+@@ -107,6 +110,7 @@
+ 	h.lastRefresh = now
+ 	newConn, err := h.connect()
+ 	if err != nil {
++		r5s("refresh_connect_failed", "err", err)
+ 		h.logger.Error("sql handle: unable to refresh database connection pool", tag.Error(err))
+ 		handler := h.metrics.WithTags(metrics.FailureTag("error"))
+ 		metrics.PersistenceSessionRefreshFailures.With(handler).Record(1)
+@@ -114,6 +118,7 @@
+ 	}
+ 
+ 	h.db.Store(newConn)
++	r5s("pool_installed", "pool", r5sID(newConn))
+ 	return newConn
+ }
+ 
+@@ -155,7 +160,7 @@
+ 	return invalidConn{}
+ }
+ 
+-func (h *DatabaseHandle) ConvertError(err error) error {
++func (h *DatabaseHandle) convertErrorOriginal(err error) error {
+ 	if h.isConnectionError(err) {
+ 		h.reconnect(true)
+ 		return serviceerror.NewUnavailablef("database connection lost: %s", err.Error())
+@@ -167,7 +172,7 @@
+ // done, a connection error is most likely a result of the cancellation, which database/sql handles by
+ // discarding that one connection. In that case the pool is left alone and the error wraps ctx.Err(),
+ // so callers can tell it apart from a database outage.
+-func (h *DatabaseHandle) ConvertErrorContext(ctx context.Context, err error) error {
++func (h *DatabaseHandle) convertErrorContextOriginal(ctx context.Context, err error) error {
+ 	if ctxErr := ctx.Err(); ctxErr != nil && h.isConnectionError(err) {
+ 		return fmt.Errorf("%w: %v", ctxErr, err)
+ 	}

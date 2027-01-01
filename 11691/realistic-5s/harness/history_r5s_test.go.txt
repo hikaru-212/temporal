@@ -1,0 +1,138 @@
+package shard
+
+// Copied to service/history/shard/history_r5s_test.go of a scratch worktree by setup.sh. Not meant to be merged.
+
+import (
+	"context"
+	"fmt"
+	"testing"
+	"time"
+
+	persistencespb "go.temporal.io/server/api/persistence/v1"
+	"go.temporal.io/server/common/clock"
+	"go.temporal.io/server/common/cluster"
+	"go.temporal.io/server/common/membership"
+	"go.temporal.io/server/common/persistence"
+	"go.temporal.io/server/common/persistence/r5s"
+	"go.temporal.io/server/common/persistence/serialization"
+	"go.temporal.io/server/common/primitives"
+	"go.temporal.io/server/common/resourcetest"
+	"go.temporal.io/server/service/history/configs"
+	historyi "go.temporal.io/server/service/history/interfaces"
+	"go.temporal.io/server/service/history/tasks"
+	"go.uber.org/mock/gomock"
+)
+
+
+// watched passes every call through to Temporal's own ShardManager and records the context that the shard context built.
+type watched struct {
+	persistence.ShardManager
+	r *r5s.Rec
+}
+
+func (w watched) UpdateShard(ctx context.Context, q *persistence.UpdateShardRequest) error {
+	who := fmt.Sprintf("shard-%d", q.ShardInfo.GetShardId())
+	defer w.r.Bind(who)()
+	d, _ := ctx.Deadline()
+	defer w.r.WatchDeadline(ctx, who)()
+	s := time.Now()
+	renew := q.ShardInfo.GetRangeId() != q.PreviousRangeID
+	w.r.At(s, "manager_call", who, "op", "UpdateShard", "deadline_ms", w.r.Ms(d), "timeout_s", d.Sub(s).Seconds(), "acquire", renew)
+	err := w.ShardManager.UpdateShard(ctx, q)
+	w.r.E("manager_return", who, "op", "UpdateShard", "acquire", renew, "took_ms", float64(time.Since(s).Microseconds())/1000, "err", fmt.Sprint(err), "ctx_err", fmt.Sprint(ctx.Err()))
+	return err
+}
+
+// TestHistoryShard drives the production path: ContextImpl.SetQueueState -> updateShardInfo -> newIOContext ->
+// ShardManager (rate limit, metrics, retry) -> sqlShardStore -> lib/pq -> PostgreSQL, and the shard reacquisition
+// that handleWriteErrorLocked starts. Config values are the defaults. Mocks: engine, cluster metadata, host info.
+func TestHistoryShard(t *testing.T) {
+	out := r5s.Getenv("R5S_OUT", "")
+	if out == "" {
+		t.Skip("R5S_OUT is not set")
+	}
+	r := r5s.NewRec()
+	hook := r5s.InstallHook(r)
+	scen, k := r5s.Getenv("R5S_SCENARIO", "E"), r5s.GetInt("R5S_K", 1)
+	r.E("run", "", "scenario", scen, "version", r5s.Getenv("R5S_VERSION", ""), "rep", r5s.GetInt("R5S_REP", 0), "k", k, "path", "History shard", "instrumented", hook)
+	e := r5s.Setup(r)
+	e.Warm()
+
+	ctrl := gomock.NewController(t)
+	res := resourcetest.NewTest(ctrl, primitives.HistoryService)
+	res.HostInfoProvider.EXPECT().HostInfo().Return(membership.NewHostInfoFromAddress("r5s-host")).AnyTimes()
+	res.ClusterMetadata.EXPECT().GetCurrentClusterName().Return(cluster.TestCurrentClusterName).AnyTimes()
+	res.ClusterMetadata.EXPECT().GetAllClusterInfo().Return(cluster.TestSingleDCClusterInfo).AnyTimes()
+	engine := historyi.NewMockEngine(ctrl)
+	engine.EXPECT().Start().AnyTimes()
+	engine.EXPECT().Stop().AnyTimes()
+	engine.EXPECT().NotifyNewTasks(gomock.Any()).AnyTimes()
+	engines := NewMockEngineFactory(ctrl)
+	engines.EXPECT().CreateEngine(gomock.Any()).Return(engine).AnyTimes()
+	cfg := configs.NewConfig(e.DC, 64)
+	log := r5s.Logger{R: r}
+	factory := ContextFactoryProvider(ContextFactoryParams{
+		ArchivalMetadata: res.GetArchivalMetadata(), ClientBean: res.GetClientBean(), ClusterMetadata: res.GetClusterMetadata(), Config: cfg,
+		EngineFactory: engines, HistoryClient: res.GetHistoryClient(), HistoryServiceResolver: res.GetHistoryServiceResolver(),
+		HostInfoProvider: res.HostInfoProvider, Logger: log, MetricsHandler: r5s.NewMetrics(r), NamespaceRegistry: res.GetNamespaceRegistry(),
+		PayloadSerializer: serialization.NewSerializer(), PersistenceExecutionManager: res.GetExecutionManager(),
+		PersistenceShardManager: watched{e.Shards, r}, SaMapperProvider: res.GetSearchAttributesMapperProvider(),
+		SaProvider: res.GetSearchAttributesProvider(), ThrottledLogger: log, TimeSource: clock.NewRealTimeSource(),
+		TaskCategoryRegistry: tasks.NewDefaultTaskCategoryRegistry(), HandoverTrackerFactory: NewDefaultHandoverTrackerFactory(),
+	})
+	shards := map[int]historyi.ControllableContext{}
+	ids := []int{41, 42, 43}
+	for i := 1; i <= k; i++ {
+		ids = append(ids, i)
+	}
+	for _, id := range ids {
+		s, err := factory.CreateContext(int32(id), func(historyi.ControllableContext) { r.E("shard_closed", fmt.Sprintf("shard-%d", id)) })
+		if err != nil {
+			t.Fatal(err)
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		if _, err = s.GetEngine(ctx); err != nil {
+			t.Fatal(err)
+		}
+		cancel()
+		shards[id] = s
+	}
+	r.E("shards_acquired", "", "ids", ids)
+	// 1000 completed tasks is history.shardUpdateMinTasksCompleted, so every call writes the shard row
+	set := func(caller, phase string, id int) {
+		_ = r.Call(caller, "SetQueueState", phase, 0, context.Background(), func(context.Context) error {
+			return shards[id].SetQueueState(tasks.CategoryTransfer, 1000, &persistencespb.QueueState{})
+		})
+	}
+	for _, id := range ids[:3] {
+		e.Others = append(e.Others, func(phase string) { set(fmt.Sprintf("unrelated-shard-%d", id), phase, id) })
+	}
+	stop := e.Unrelated("before")
+	time.Sleep(300 * time.Millisecond)
+	stop()
+	call := func(caller string, i int) { set(caller, "target", i) }
+	switch scen {
+	case "A", "E":
+		e.Aligned(k, e.IOTimeut, true, call)
+	case "N1":
+		e.Aligned(k, e.IOTimeut, false, call)
+	case "E2":
+		e.Natural(k, e.IOTimeut, true, call)
+	case "B":
+		e.RowLock(k, call)
+	case "C":
+		e.PoolWait(k, call)
+	default:
+		t.Fatal("unknown scenario " + scen)
+	}
+	e.H.Close()
+	for _, id := range ids {
+		shards[id].FinishStop()
+	}
+	time.Sleep(200 * time.Millisecond)
+	e.Factory.Close()
+	e.Store.Close()
+	if err := r.Write(out); err != nil {
+		t.Fatal(err)
+	}
+}
