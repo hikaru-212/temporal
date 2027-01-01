@@ -35,7 +35,7 @@ Four aligned `UpdateShard` calls per run:
 The failed calls were updates of other shards, a shard read and the cluster membership heartbeat. The [trace](EXECUTION_TRACE.md) shows why: the first
 `driver.ErrBadConn` replaces the pool. The second, still from the old pool, removes the **new** pool, and the 1-second throttle blocks another refresh.
 
-Through the real History shard context, unrelated shards also lost their acquired state. The slowest one needed 1.1 to 3.0 s to get it back.
+Through the real History shard context, unrelated shards also lost their acquired state. Across all seven shards (four targets and unrelated shards 41–43), the slowest needed 1.1 to 3.0 s to get it back. Among unrelated shards alone, the slowest needed 1.010 to 2.958 s after PostgreSQL recovered.
 
 ## 4. Which fixes prevented it?
 
@@ -60,7 +60,7 @@ Expected: 24 `PASS`.
 ## 6. What remains unproven?
 
 - **Frequency in production.** The freeze is artificial, and nothing here measures a rate.
-- **A lasting or permanent outage.** Each freeze caused one outage of about a second.
+- **A lasting or permanent outage.** In reproducing baseline runs, each freeze caused one unrelated-caller outage of about a second.
 - **A saturated PostgreSQL that still answers.** The report of 15 December 2026 on the issue describes one. This study does not explain it.
 - **A complete Temporal Server.** None was started.
 - **Other drivers and failures**, such as `pgx`, MySQL, lost connections, restarts and failovers.

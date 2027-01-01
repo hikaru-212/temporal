@@ -24,9 +24,11 @@ behaved as listed there. This was the same machine, with Go's module cache and t
 
 ## Changed for publication
 
-- **Unchanged from the study:** `raw/`, `harness/`, `RESULTS.csv`, `EXECUTION_TRACE.md`, `EXPECTATIONS.txt`, `harness-at-start.sha256`, and the diffs in `patches/`.
+- **Unchanged from the study:** `raw/`, experimental files in `harness/` (excluding the trace generator), `RESULTS.csv`, `EXPECTATIONS.txt`, `harness-at-start.sha256`, and the diffs in `patches/`.
 - **Event logs** were compressed with `gzip` after the runs, before publication.
 - **Harness after the start of the runs:** `analyze.py` got support for `.gz`, and `trace.py` was added. `harness-at-start.sha256` has the checksums from the start, so `analyze.py` differs from it.
 - **`trials/first/hist-main-E-k4-r1.out`:** the private path of the build directory was replaced by `<build directory>`. It is the only edited log.
 - **`verify.py`:** checks for missing and additional files, for the trace and for the figures in the documents were added. The expectations are the original ones.
 - **Documents** were edited for publication. The figures did not change.
+
+- **Documentation correction after independent audit:** clarified recovery cohorts and timing/outage wording; updated `harness/trace.py` and regenerated `EXECUTION_TRACE.md` to label unpause events and count health checks within the stated failure interval. Raw logs, results, experimental harness sources and patches are unchanged.

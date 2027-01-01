@@ -45,7 +45,7 @@ Observed in the logs, the call stacks and the [trace](EXECUTION_TRACE.md):
 1. The write waits in `prepareTo` → `readParseResponse` of `lib/pq`, both 1 s and 5.5 s into the stall.
 2. The deadline expires, and `lib/pq` sends a cancel request. The call stays blocked.
 3. The server resumes and answers the PREPARE **without an error**. The driver returns `driver.ErrBadConn` anyway. This happened in 409 of 409 calls at this stage, in all versions.
-4. On main, every such error calls `reconnect(true)`. The first one replaces the pool. The second came 9 to 42 ms later. It belongs to the **old** pool, but it removes the **new** one, in the trace about 0.2 ms after its installation. The throttle refuses a replacement for the rest of the second.
+4. On main, every such error calls `reconnect(true)`. The first refresh replaces the pool. Processing of the second refresh began 9 to 42 ms later, measured after acquiring the refresh mutex, not at error arrival. That refresh handles an error from the **old** pool, but removes the **new** one, in the trace about 0.2 ms after its installation. The throttle refuses a replacement for the rest of the second.
 
 Inferred from the source: when the deadline expires, `lib/pq` marks the connection as bad. It checks that mark between PREPARE and EXECUTE, and `database/sql` does not retry inside a transaction.
 
@@ -61,8 +61,8 @@ In the random-freeze runs with the proxy, the stage at the freeze decided the re
 ## History shards
 
 These runs used the real path `SetQueueState` → `updateShardInfo` → `newIOContext` → `ShardManager`. Other shards that wrote while the pool was missing got an
-error and had to acquire their shard again, which waits before it retries. The slowest shard needed 1.1 to 3.0 s after PostgreSQL had
-recovered, more than 2.6 s in 9 of 10 runs. So the effect on shards can last longer than the missing pool.
+error and had to acquire their shard again, which waits before it retries. Across all seven shards (four targets and unrelated shards 41–43), the slowest shard needed 1.1 to 3.0 s after PostgreSQL had
+recovered, more than 2.6 s in 9 of 10 runs. Among unrelated shards 41–43 alone, the slowest needed 1.010 to 2.958 s after recovery, more than 2.6 s in 4 of 10 runs. So the effect on shards can last longer than the missing pool.
 
 ## The two pull requests
 

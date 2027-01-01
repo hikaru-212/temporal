@@ -6,7 +6,7 @@ A line for a SELECT names its shard only from EXECUTE on, so its PREPARE is left
 
 ## 1. Four `UpdateShard` calls in PREPARE, deadline 5 s, freeze 6 s (scenario E, main)
 
-Source: `raw/baseline/r5s-main-E-k4-r1.jsonl.gz`. Zero is the moment of the resume (or of the release).
+Source: `raw/baseline/r5s-main-E-k4-r1.jsonl.gz`. Zero is the unpause request (or the row-lock release), not confirmation of resumption.
 
 | ms | UTC | Event |
 |---:|---|---|
@@ -60,7 +60,7 @@ Source: `raw/baseline/r5s-main-E-k4-r1.jsonl.gz`. Zero is the moment of the resu
 | -1023.3 | 10:25:33.281837 | `lib/pq` sends a cancel request for connection 2 |
 | -497.5 | 10:25:33.807678 | `target-1`, 5.5 s into the stall: blocked in `pq.(*conn).recvMessage` ← `pq.(*conn).recv1Buf` ← `pq.(*conn).recv1` ← `pq.(*conn).readParseResponse` ← `pq.(*conn).prepareTo` ← `pq.(*conn).Exec` ← `pq.(*conn).ExecContext` ← `sql.(*Tx).ExecContext` ← `postgresql.(*db).ExecContext` ← `postgresql.(*db).UpdateShards` |
 | -496.3 | 10:25:33.808849 | 5.5 s into the stall: waiting for an answer: UPDATE_SHARD.PREPARE (shard 2), UPDATE_SHARD.PREPARE (shard 3), UPDATE_SHARD.PREPARE (shard 1), UPDATE_SHARD.PREPARE (shard 4) |
-| 0.0 | 10:25:34.305132 | **the server is resumed** |
+| 0.0 | 10:25:34.305132 | **unpause is requested** |
 | 19.0 | 10:25:34.324177 | connection 7 (shard 3): PostgreSQL answers UPDATE_SHARD.PREPARE after 6042.6 ms, no error |
 | 19.1 | 10:25:34.324232 | connection 10 (shard 4): PostgreSQL answers UPDATE_SHARD.PREPARE after 6043.1 ms, no error |
 | 19.1 | 10:25:34.324267 | connection 2 (shard 2): PostgreSQL answers UPDATE_SHARD.PREPARE after 6042.4 ms, no error |
@@ -78,6 +78,7 @@ Source: `raw/baseline/r5s-main-E-k4-r1.jsonl.gz`. Zero is the moment of the resu
 | 43.2 | 10:25:34.348380 | the cancel request for connection 10 is finished |
 | 43.7 | 10:25:34.348792 | the cancel request for connection 2 is finished |
 | 43.7 | 10:25:34.348836 | the cancel request for connection 7 is finished |
+| 44.2 | 10:25:34.349366 | **Docker confirms the unpause request completed** |
 | 44.2 | 10:25:34.349367 | **the independent check has an answer from PostgreSQL again** |
 | 44.2 | 10:25:34.349367 | the unrelated callers start |
 | 45.0 | 10:25:34.350161 | the cancel request for connection 7 is finished |
@@ -113,11 +114,11 @@ Source: `raw/baseline/r5s-main-E-k4-r1.jsonl.gz`. Zero is the moment of the resu
 | | | *237 more events of unrelated callers of the same kind* |
 | 1026.7 | 10:25:35.331872 | `unrelated-heartbeat-1`: **new pool f4d80 is installed** |
 
-Between the first and the last of these failures (96 to 1011 ms after the resume), 85 unrelated calls failed. In the same time, 18 new connections of the independent check to the same server and database succeeded. The next pool was installed at 1027 ms, by `unrelated-heartbeat-1`.
+Between the first and the last of these failures (96 to 1011 ms after the unpause request), 85 unrelated calls failed. In the same time, 17 new connections of the independent check to the same server and database succeeded. The next pool was installed at 1027 ms, by `unrelated-heartbeat-1`.
 
 ## 2. One such call (scenario A, main)
 
-Source: `raw/baseline/r5s-main-A-k1-r1.jsonl.gz`. Zero is the moment of the resume (or of the release).
+Source: `raw/baseline/r5s-main-A-k1-r1.jsonl.gz`. Zero is the unpause request (or the row-lock release), not confirmation of resumption.
 
 | ms | UTC | Event |
 |---:|---|---|
@@ -134,12 +135,13 @@ Source: `raw/baseline/r5s-main-A-k1-r1.jsonl.gz`. Zero is the moment of the resu
 | -1018.7 | 10:25:21.091686 | `lib/pq` sends a cancel request for connection 12 |
 | -1018.6 | 10:25:21.091775 | `lib/pq` sends a cancel request for connection 12 |
 | -499.6 | 10:25:21.610778 | 5.5 s into the stall: waiting for an answer: UPDATE_SHARD.PREPARE (shard 1) |
-| 0.0 | 10:25:22.110379 | **the server is resumed** |
+| 0.0 | 10:25:22.110379 | **unpause is requested** |
 | 22.3 | 10:25:22.132645 | connection 12 (shard 1): PostgreSQL answers UPDATE_SHARD.PREPARE after 6046.2 ms, no error |
 | 22.9 | 10:25:22.133283 | `target-1`: `ConvertError` receives `driver: bad connection`, `errors.Is(err, driver.ErrBadConn)` = true |
 | 23.0 | 10:25:22.133333 | `target-1`: `reconnect(true)`, pool present = true, last refresh 7701.9 ms ago |
 | 23.0 | 10:25:22.133370 | `target-1`: **pool 60930 is removed** |
 | 26.0 | 10:25:22.136385 | the cancel request for connection 12 is finished |
+| 30.4 | 10:25:22.140734 | **Docker confirms the unpause request completed** |
 | 31.7 | 10:25:22.142055 | the cancel request for connection 12 is finished |
 | 33.1 | 10:25:22.143441 | **the independent check has an answer from PostgreSQL again** |
 | 33.1 | 10:25:22.143443 | the unrelated callers start |
@@ -148,7 +150,7 @@ Source: `raw/baseline/r5s-main-A-k1-r1.jsonl.gz`. Zero is the moment of the resu
 
 ## 3. Row lock, server healthy (scenario B, main)
 
-Source: `raw/baseline/r5s-main-B-k4-r1.jsonl.gz`. Zero is the moment of the resume (or of the release).
+Source: `raw/baseline/r5s-main-B-k4-r1.jsonl.gz`. Zero is the unpause request (or the row-lock release), not confirmation of resumption.
 
 | ms | UTC | Event |
 |---:|---|---|
@@ -186,7 +188,7 @@ Source: `raw/baseline/r5s-main-B-k4-r1.jsonl.gz`. Zero is the moment of the resu
 
 ## 4. Through the History shard context (scenario E, main)
 
-Source: `raw/baseline/hist-main-E-k4-r1.jsonl.gz`. Zero is the moment of the resume (or of the release).
+Source: `raw/baseline/hist-main-E-k4-r1.jsonl.gz`. Zero is the unpause request (or the row-lock release), not confirmation of resumption.
 
 | ms | UTC | Event |
 |---:|---|---|
@@ -199,8 +201,9 @@ Source: `raw/baseline/hist-main-E-k4-r1.jsonl.gz`. Zero is the moment of the res
 | -1020.4 | 10:25:45.568708 | **the deadline of `shard-3` expires** |
 | -1020.4 | 10:25:45.568762 | **the deadline of `shard-2` expires** |
 | -1019.8 | 10:25:45.569318 | **the deadline of `shard-4` expires** |
-| 0.0 | 10:25:46.589130 | **the server is resumed** |
+| 0.0 | 10:25:46.589130 | **unpause is requested** |
 | 5.3 | 10:25:46.594395 | `shard-1`: **pool 86990 is removed** |
+| 13.1 | 10:25:46.602253 | **Docker confirms the unpause request completed** |
 | 13.9 | 10:25:46.603017 | `shard-1`: **new pool 98cf0 is installed** |
 | 14.0 | 10:25:46.603111 | `shard-1`: `UpdateShard` returns `database connection lost: driver: bad connection` after 6037 ms |
 | 14.0 | 10:25:46.603166 | `shard-1`: the shard context calls `ShardManager.UpdateShard` to acquire the shard, deadline in 5.000 s |

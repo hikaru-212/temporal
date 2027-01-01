@@ -13,7 +13,7 @@
 
 ## The effect
 
-7. **One freeze caused one outage of about a second.** A lasting outage was not observed, and the permanent closed-pool outage of the original report was not reproduced.
+7. **In reproducing baseline runs, one freeze caused one unrelated-caller outage of about a second.** A lasting outage was not observed, and the permanent closed-pool outage of the original report was not reproduced.
 8. **The counts of failed calls describe this test.** The other callers called every 10 ms. Production traffic gives other counts.
 9. **The History tests use mocks** for the engine, cluster metadata and host information. The shard context, its deadlines, retries and reacquisition are real. Each call reported 1,000 completed tasks, the default threshold for writing the shard row. A real shard writes that row far less often.
 10. **No complete Temporal Server was started**, and no workflow was observed.

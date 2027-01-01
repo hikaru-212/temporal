@@ -70,6 +70,24 @@ want += [(findings, f"| A. One call in PREPARE | {len(inst('main', 'A', k=1))} |
          (findings, f'{min(gap):.0f} to {max(gap):.0f} ms later'), (findings, f'{min(re_) / 1e3:.1f} to {max(re_) / 1e3:.1f} s after PostgreSQL had'), (findings, f'more than 2.6 s in {sum(x > 2600 for x in re_)} of {len(re_)} runs'),
          (findings, f"{span([r for r in P if r['unrelated_failed']], 'unrelated_failed')} in {sum(r['unrelated_failed'] > 0 for r in P)} runs, 0 in {sum(r['unrelated_failed'] == 0 for r in P)}"),
          (readme, f"{sum(r['unrelated_failed'] > 0 for r in P)} of {len(P)} runs"), (readme, f'{min(re_) / 1e3:.1f} to {max(re_) / 1e3:.1f} s to get it back')]
+# Documentation-only cohort check: first reacquisition of each unrelated shard per run.
+unrelated_recovery = []
+for path in sorted(glob.glob(D + '/raw/baseline/hist-main-E-k4-r*.jsonl.gz')):
+    events = [json.loads(line) for line in analyze.lines(path)]
+    healthy = next(e['t_ms'] for e in events if e['kind'] == 'database_healthy')
+    acquired = {}
+    for e in events:
+        if e['kind'] == 'log' and e['d']['msg'] == 'Acquired shard' and e['t_ms'] > healthy:
+            shard = str(e['d'].get('tag_shard-id'))
+            if shard in ('41', '42', '43'):
+                acquired.setdefault(shard, e['t_ms'] - healthy)
+    assert len(acquired) == 3, path
+    unrelated_recovery.append(max(acquired.values()))
+cohort_span = f'{min(unrelated_recovery) / 1000:.3f} to {max(unrelated_recovery) / 1000:.3f} s'
+want += [(readme, 'Across all seven shards (four targets and unrelated shards 41–43)'),
+         (findings, 'Across all seven shards (four targets and unrelated shards 41–43)'),
+         (readme, f'Among unrelated shards alone, the slowest needed {cohort_span}'),
+         (findings, f'Among unrelated shards 41–43 alone, the slowest needed {cohort_span} after recovery, more than 2.6 s in {sum(x > 2600 for x in unrelated_recovery)} of {len(unrelated_recovery)} runs')]
 missing = [w for doc, w in want if w not in doc]
 ok('the tables and main figures in README.md and FINDINGS.md follow from the raw logs', not missing, f'{len(want)} passages' + (f'; not found: {missing}' if missing else ''))
 print(f'\n{len(rows)} runs; {"all checks passed" if not bad else str(bad) + " CHECKS FAILED"}'); sys.exit(bad > 0)
